@@ -1,4 +1,4 @@
-
+﻿
 # Python virtual environments
 .venv/
 venv/
@@ -36,7 +36,7 @@ data/processed/*
 
 # Machine learning artifacts
 artifacts/
-models/
+/models/
 *.pkl
 *.joblib
 
