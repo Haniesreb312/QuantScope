@@ -642,3 +642,71 @@ Planned:
 - Risk-adjusted performance measurements
 - Covariance and correlation analysis
 - Statistical validation and automated testing
+
+## Quantitative Analytics Layer
+
+The quantitative analytics layer consumes historical market
+data and produces financial statistics, time series, and
+asset dependence matrices.
+
+```mermaid
+flowchart TD
+    A[Market Data Provider] --> B[Validation and Parquet Storage]
+    B --> C[PostgreSQL Market Schema]
+    C --> D[Historical Market Data Retrieval]
+    D --> E[Financial Input Validation]
+    E --> F[Aligned Price Matrix]
+
+    F --> G[Returns Engine]
+    F --> H[Drawdown Engine]
+
+    G --> I[Performance Engine]
+    G --> J[Risk Engine]
+    G --> K[Tail Risk Engine]
+    G --> L[Dependence Engine]
+
+    F --> M[Unified Analytics Service]
+    G --> M
+    H --> M
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+
+    M --> N[Structured Analytics Result]
+    N --> O[Command-Line Interface]
+    N -.-> P[Future Portfolio Optimization]
+    N -.-> Q[Future FastAPI Layer]
+    Q -.-> R[Future React Dashboard]
+```
+
+### Design Principles
+
+- Database-independent numerical functions.
+- Explicit financial calculation conventions.
+- Reusable domain-specific exceptions.
+- Labeled asset alignment.
+- Strict handling of missing observations.
+- Configurable analytical assumptions.
+- Separation of calculations and presentation.
+- Independent mathematical verification.
+- Isolated PostgreSQL integration testing.
+
+The analytics service currently performs calculations on
+demand rather than persisting analytical results.
+
+The existing analytics and portfolio PostgreSQL schemas
+remain reserved for future persistence requirements.
+
+No additional database migrations were required for this
+development phase.
+
+### Future Extensions
+
+The next development phase introduces portfolio construction,
+investment constraints, expected return estimation, numerical
+optimization, and efficient frontier generation.
+
+See [Analytics Methodology](analytics.md) for detailed
+financial definitions and current limitations.
+
