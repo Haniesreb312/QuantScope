@@ -5,39 +5,52 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Tests](https://img.shields.io/badge/tests-735%20passed-brightgreen)
-![Coverage](https://img.shields.io/badge/coverage-99.04%25-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1251%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-97.47%25-brightgreen)
 ![CI](https://github.com/Haniesreb312/QuantScope/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-active%20development-orange)
 
 ## Overview
 
-QuantScope is an end-to-end quantitative financial analytics
-platform designed to support financial market research, portfolio
-analysis, statistical risk modelling, portfolio optimization,
-and investment strategy evaluation.
+QuantScope is an end-to-end quantitative financial analytics platform designed to support financial market research, portfolio analysis, statistical risk modelling, portfolio optimization, and investment strategy evaluation.
 
-The project combines financial mathematics, data engineering,
-statistical modelling, machine learning, and full-stack software
-development within a modular and testable architecture.
+The project combines financial mathematics, data engineering, statistical modelling, and software engineering within a modular and testable architecture.
+
+The long-term objective is to provide an interactive financial research platform integrating historical market analytics, portfolio optimization, Monte Carlo simulation, strategy backtesting, machine learning, and full-stack application development.
 
 ## Development Status
 
 QuantScope is currently in active development.
 
-The financial data engineering, PostgreSQL database, and
-quantitative financial analytics layers have been implemented
-and tested using five years of historical market data across
-15 financial assets.
+The financial data engineering, PostgreSQL database, quantitative financial analytics, and portfolio intelligence layers have been implemented and tested using five years of historical market data across 15 financial assets.
 
-The current analytics engine calculates 16 financial metrics
-per asset, generates 11 analytical DataFrames, and provides
-a reusable foundation for portfolio construction, numerical
-optimization, and future API development.
+The quantitative analytics engine calculates 16 financial metrics per asset and generates 11 analytical DataFrames.
 
-### Implemented Features
+The portfolio intelligence engine provides constrained portfolio optimization, historical portfolio performance analysis, efficient frontier generation, risk contribution analysis, and diversification measurements.
 
-#### Financial Data Engineering
+Both engines expose reusable application-level services and configurable command-line interfaces.
+
+### Current Engineering Statistics
+
+| Metric | Result |
+|---|---:|
+| Supported financial assets | 15 |
+| Historical market observations | 18,870 |
+| Historical analysis period | 2020-2024 |
+| Unit tests | 1,183 passed |
+| PostgreSQL integration tests | 68 passed |
+| Total automated tests | 1,251 passed |
+| Combined code coverage | 97.47% |
+| Minimum CI coverage requirement | 90% |
+| Portfolio construction methods | 5 |
+| Historical portfolio strategies | 2 |
+| Expected return estimation methods | 2 |
+| Default efficient frontier points | 50 |
+| Database numerical discrepancies | 0 |
+
+## Implemented Features
+
+### Financial Data Engineering
 
 - Modular financial data provider architecture
 - Historical market data ingestion
@@ -47,9 +60,10 @@ optimization, and future API development.
 - Exchange-local trading date preservation
 - Atomic Parquet file persistence
 - Strict serialization integrity verification
-- Centralized configuration and structured logging
+- Centralized configuration
+- Structured application logging
 
-#### Database Engineering
+### Database Engineering
 
 - Containerized PostgreSQL 17 infrastructure
 - SQLAlchemy relational database models
@@ -66,7 +80,7 @@ optimization, and future API development.
 - Independent database-to-Parquet verification
 - Isolated PostgreSQL integration testing
 
-#### Quantitative Financial Analytics
+### Quantitative Financial Analytics
 
 - Historical PostgreSQL market data retrieval
 - Multi-asset historical price alignment
@@ -84,7 +98,7 @@ optimization, and future API development.
 - Sharpe ratio
 - Sortino ratio
 
-#### Financial Risk Analytics
+### Financial Risk Analytics
 
 - Historical running price peaks
 - Historical drawdown series
@@ -99,7 +113,7 @@ optimization, and future API development.
 - Configurable tail risk confidence levels
 - Fractionally weighted empirical tail risk estimation
 
-#### Financial Dependence and Portfolio Risk
+### Financial Dependence and Portfolio Risk
 
 - Sample covariance matrices
 - Annualized covariance matrices
@@ -113,7 +127,90 @@ optimization, and future API development.
 - Portfolio volatility calculations
 - Historical diversification analysis
 
-#### Unified Analytics Service
+### Portfolio Construction
+
+- Equal-weight portfolio construction
+- Custom-weight portfolio construction
+- Fully invested portfolio validation
+- Long-only allocation constraints
+- Configurable minimum asset allocations
+- Configurable maximum asset allocations
+- Allocation constraint feasibility checks
+- Monetary capital allocation
+- Asset-label-based weight alignment
+- Explicit rejection of invalid allocation totals
+
+### Expected Return Estimation
+
+- Historical arithmetic mean estimation
+- Exponentially weighted expected returns
+- Configurable exponential observation span
+- Configurable annualization frequency
+- Expected portfolio return calculations
+- Expected excess return calculations
+- Explicit distinction between expected arithmetic returns and realized geometric returns
+
+### Historical Portfolio Performance
+
+- Constant-weight historical portfolio returns
+- Buy-and-hold historical portfolio returns
+- Portfolio cumulative returns
+- Compounded portfolio wealth
+- Historical allocation drift
+- Historical portfolio volatility
+- Portfolio-level Sharpe and Sortino ratios
+- Portfolio drawdown analysis
+- Historical and parametric portfolio tail risk
+- Initial capital preservation in wealth series
+- Undefined risk-adjusted ratio handling
+
+### Numerical Portfolio Optimization
+
+- Modern Portfolio Theory implementation
+- Global minimum-variance optimization
+- Maximum-Sharpe optimization
+- Target-return optimization
+- SciPy SLSQP numerical solver
+- Analytical objective gradients
+- Covariance scaling
+- Positive-excess-return quadratic transformation
+- Feasible expected return range calculations
+- Numerical solver output validation
+- Allocation constraint enforcement
+- Independent financial metric reconciliation
+- Analytical reference solution testing
+- Reproducible random portfolio comparisons
+
+### Efficient Frontier Generation
+
+- Configurable efficient frontier point counts
+- Upper efficient frontier generation
+- Full minimum-variance frontier generation
+- Feasible expected return boundary calculations
+- Portfolio allocations for each frontier point
+- Expected return and volatility calculations
+- Expected Sharpe ratio calculations
+- Solver iteration tracking
+- Frontier variance monotonicity validation
+- Degenerate return range handling
+- Structured frontier DataFrames for future visualization
+
+### Portfolio Risk Intelligence
+
+- Marginal contribution to portfolio volatility
+- Component contribution to portfolio volatility
+- Percentage risk contribution
+- Individual asset variance contribution
+- Asset volatility measurements
+- Diversification ratio
+- Herfindahl concentration index
+- Effective asset count
+- Largest asset allocation measurement
+- Negative risk contribution support
+- Zero-volatility portfolio handling
+- Independent risk contribution reconciliation
+
+### Unified Analytics Service
 
 - Database-independent numerical calculation functions
 - Structured analytics configuration
@@ -127,7 +224,23 @@ optimization, and future API development.
 - Eleven analytical DataFrames
 - Command-line financial analysis interface
 
-#### Quality Assurance
+### Unified Portfolio Intelligence Service
+
+- Structured portfolio configuration
+- Five portfolio construction methods
+- Two historical portfolio strategies
+- Two expected return estimation methods
+- Configurable financial assumptions
+- Configurable allocation constraints
+- Optional efficient frontier generation
+- Historical PostgreSQL integration
+- Structured portfolio performance results
+- Asset-level allocation and risk summaries
+- Reusable portfolio analysis interface
+- Configurable portfolio command-line interface
+- Foundation for future FastAPI integration
+
+### Quality Assurance
 
 - Automated unit and integration tests
 - Synthetic financial test fixtures
@@ -139,14 +252,19 @@ optimization, and future API development.
 - Financial numerical edge-case testing
 - Floating-point overflow detection
 - Invalid covariance matrix rejection
+- Singular covariance testing
+- Invalid solver output rejection
+- Portfolio constraint reconciliation
+- Repeatability and deterministic result testing
 - Cross-platform continuous integration configuration
 - Automated linting and formatting checks
 - Minimum 90% code coverage requirement
 
 ## Engineering Benchmarks
 
-The following benchmarks represent observed local development
-results from December 5-6, 2026.
+The following benchmarks represent observed local development results from December 5-7, 2026.
+
+Execution times are local measurements and should not be interpreted as production performance guarantees.
 
 ### Financial Data Ingestion
 
@@ -167,7 +285,7 @@ results from December 5-6, 2026.
 | Registered assets | 15 |
 | Historical observations | 18,870 |
 | Unique represented trading sessions | 1,258 |
-| Database schemas | 3 |
+| Application database schemas | 3 |
 | Financial tables | 2 |
 | CHECK constraints | 14 |
 | Database indexes | 4 |
@@ -180,8 +298,7 @@ results from December 5-6, 2026.
 
 ### Transactional Loading Benchmark
 
-The first full loading execution followed an initial
-three-asset loading experiment.
+The first full loading execution followed an initial three-asset loading experiment.
 
 | Metric | First full load | Repeated load |
 |---|---:|---:|
@@ -191,8 +308,7 @@ three-asset loading experiment.
 | Final database records | 18,870 | 18,870 |
 | Execution time | 7.53 s | 6.19 s |
 
-Repeated loading produces no duplicate records or unnecessary
-updates to unchanged observations.
+Repeated loading produces no duplicate records or unnecessary updates to unchanged observations.
 
 ### Quantitative Analytics Benchmark
 
@@ -215,11 +331,9 @@ Full historical analysis of the supported 15-asset universe.
 
 ### Historical Financial Performance Example
 
-The following results were calculated from adjusted closing
-prices between January 2, 2020, and December 31, 2024.
+The following results were calculated from adjusted closing prices between January 2, 2020, and December 31, 2024.
 
-The annual risk-free rate is assumed to be zero, and
-annualization uses 252 trading observations per year.
+The annual risk-free rate is assumed to be zero, and annualization uses 252 trading observations per year.
 
 | Asset | Annualized Return | Annualized Volatility | Sharpe Ratio | Maximum Drawdown |
 |---|---:|---:|---:|---:|
@@ -231,14 +345,11 @@ annualization uses 252 trading observations per year.
 | GLD | 10.99% | 15.53% | 0.7493 | -22.00% |
 | TLT | -6.26% | 17.96% | -0.2704 | -48.35% |
 
-These results are historical analytical observations and
-should not be interpreted as forecasts or investment
-recommendations.
+These results are historical analytical observations and should not be interpreted as forecasts or investment recommendations.
 
 ### Historical Tail Risk Example
 
-Daily historical Value at Risk and Expected Shortfall at
-a 95% confidence level.
+Daily historical Value at Risk and Expected Shortfall at a 95% confidence level.
 
 | Asset | Historical VaR | Historical Expected Shortfall |
 |---|---:|---:|
@@ -252,14 +363,11 @@ a 95% confidence level.
 
 Positive tail risk values represent estimated losses.
 
-VaR and Expected Shortfall are statistical estimates rather
-than guarantees of maximum future losses.
+VaR and Expected Shortfall are statistical estimates rather than guarantees of maximum future losses.
 
 ### Portfolio Diversification Benchmark
 
-An equal-weight portfolio containing all 15 supported assets
-was evaluated using the historical annualized covariance
-matrix.
+An equal-weight portfolio containing all 15 supported assets was evaluated using the historical annualized covariance matrix.
 
 | Metric | Result |
 |---|---:|
@@ -272,38 +380,160 @@ matrix.
 | Volatility reduction | 9.2915 percentage points |
 | Unique asset correlation pairs | 105 |
 
-Portfolio volatility was independently verified using the
-standard deviation of the corresponding weighted return
-series.
+Portfolio volatility was independently verified using the standard deviation of the corresponding weighted return series.
 
-The calculation assumes constant portfolio weights at each
-return observation and excludes transaction costs.
+The calculation assumes constant portfolio weights at each return observation and excludes transaction costs.
 
-It is not a buy-and-hold portfolio or a complete investment
-strategy backtest.
+It is not a buy-and-hold portfolio or a complete investment strategy backtest.
+
+### Historical Portfolio Strategy Comparison
+
+Two portfolio strategies were evaluated using identical initial equal-weight allocations across all 15 supported assets.
+
+Both strategies use historical adjusted prices from 2020 through 2024 and an initial capital of $100,000.
+
+| Metric | Constant Weight | Buy and Hold |
+|---|---:|---:|
+| Initial capital | $100,000 | $100,000 |
+| Final historical wealth | $271,458.00 | $350,442.81 |
+| Total return | 171.46% | 250.44% |
+| Geometric annualized return | 22.17% | 28.58% |
+| Annualized volatility | 21.15% | 24.65% |
+| Historical Sharpe ratio | 1.0531 | 1.1438 |
+| Historical Sortino ratio | 1.5007 | 1.6598 |
+| Maximum drawdown | -28.37% | -32.84% |
+| Maximum drawdown duration | 365 | 390 |
+| Daily historical VaR | 1.95% | 2.43% |
+| Daily historical Expected Shortfall | 3.16% | 3.53% |
+| Largest final allocation | 6.67% | 42.77% |
+
+The constant-weight strategy restores initial allocations at every return observation.
+
+The buy-and-hold strategy permits asset weights to drift according to their relative historical performance.
+
+The observed differences demonstrate the relationship between historical performance, concentration, and risk exposure.
+
+These experiments exclude transaction costs, taxes, and market impact.
+
+### Portfolio Optimization Benchmark
+
+The portfolio optimization engine was evaluated using:
+
+- All 15 supported financial assets.
+- Historical observations from 2020 through 2024.
+- Historical arithmetic expected return estimation.
+- Annualized sample covariance.
+- A zero annual risk-free rate.
+- Long-only, fully invested portfolios.
+- A maximum individual asset allocation of 25%.
+
+| Portfolio | Expected Return | Annualized Volatility | Expected Sharpe |
+|---|---:|---:|---:|
+| Equal weight | 22.2702% | 21.1481% | 1.0531 |
+| Minimum variance | 6.9976% | 10.8014% | 0.6478 |
+| Maximum Sharpe | 30.8574% | 20.9775% | 1.4710 |
+| Target return | 23.9177% | 16.8314% | 1.4210 |
+
+The minimum-variance portfolio reduced estimated volatility by approximately 48.92% relative to the equal-weight portfolio.
+
+The maximum-Sharpe portfolio improved the estimated Sharpe ratio by approximately 39.69% relative to the equal-weight portfolio.
+
+These improvements refer only to the fitted historical estimation problem.
+
+A reproducible random portfolio experiment generated 20,000 reference allocations, of which 14,747 satisfied the specified maximum allocation constraint.
+
+The optimized portfolios outperformed the feasible random reference portfolios on their respective optimization objectives.
+
+Random portfolio comparisons provide a useful numerical sanity check but do not constitute a formal proof of global optimality.
+
+### Efficient Frontier Benchmark
+
+| Metric | Result |
+|---|---:|
+| Supported assets | 15 |
+| Requested frontier points | 50 |
+| Generated frontier points | 50 |
+| Portfolio allocation matrix | 50 x 15 |
+| Minimum feasible expected return | 5.5296% |
+| Maximum feasible expected return | 40.8378% |
+| Global minimum-variance return | 6.9976% |
+| Global minimum volatility | 10.8014% |
+| Best sampled frontier Sharpe | 1.470901 |
+| Direct maximum-Sharpe result | 1.470975 |
+| Frontier generation time | 0.3337 seconds |
+| Mathematical verification checks | 25/25 passed |
+
+The small difference between the direct maximum-Sharpe solution and the best sampled frontier portfolio results from discrete frontier sampling.
+
+### Portfolio Risk Contribution Benchmark
+
+| Metric | Equal Weight | Minimum Variance | Maximum Sharpe |
+|---|---:|---:|---:|
+| Annualized volatility | 21.15% | 10.80% | 20.98% |
+| Diversification ratio | 1.4394 | 1.8045 | 1.5201 |
+| Concentration index | 0.0667 | 0.2214 | 0.1806 |
+| Effective asset count | 15.00 | 4.52 | 5.54 |
+| Largest allocation | 6.67% | 25.00% | 25.00% |
+
+Capital allocation and portfolio risk contribution are not equivalent.
+
+An asset can contribute disproportionately to portfolio risk depending on its volatility and covariance with other assets.
+
+The effective asset count measures allocation concentration rather than statistical independence.
+
+### Portfolio Engine Execution Benchmarks
+
+| Operation | Measured Time |
+|---|---:|
+| Portfolio return calculations | 0.1027 seconds |
+| Two historical performance analyses | 0.0250 seconds |
+| Three constrained portfolio optimizations | 0.0409 seconds |
+| 50-point efficient frontier generation | 0.3337 seconds |
+| Default portfolio CLI execution | 1.1513 seconds |
+| Maximum-Sharpe portfolio CLI execution | 0.8659 seconds |
+| Custom buy-and-hold portfolio CLI execution | 0.5291 seconds |
+| Target-return portfolio CLI execution | 0.7624 seconds |
+
+The benchmark configurations differ in asset count, frontier settings, and financial assumptions.
+
+These measurements should not be treated as directly comparable production latency benchmarks.
 
 ### Automated Testing
 
-Local verification on December 6, 2026.
+Local verification on December 7, 2026.
 
 | Metric | Result |
 |---|---:|
 | Foundation and database unit tests | 144 passed |
 | Quantitative analytics unit tests | 541 passed |
-| Total unit tests | 685 passed |
+| Portfolio unit tests | 498 passed |
+| Total unit tests | 1,183 passed |
 | Database and loader integration tests | 32 passed |
 | Analytics integration tests | 18 passed |
-| Total PostgreSQL integration tests | 50 passed |
-| Total automated tests | 735 passed |
-| Combined statement and branch coverage | 99.04% |
-| Complete test execution time | 16.02 seconds |
+| Portfolio integration tests | 18 passed |
+| Total PostgreSQL integration tests | 68 passed |
+| Total automated tests | 1,251 passed |
+| Combined statement and branch coverage | 97.47% |
+| Complete test execution time | 30.07 seconds |
+| Python files compliant with formatting | 105 |
 | Numerical values verified | 150,960 |
 | Numerical discrepancies | 0 |
+| Database integrity verification time | 1.72 seconds |
+
+### Development Progress
+
+| Development Phase | Unit Tests | Integration Tests | Total Tests |
+|---|---:|---:|---:|
+| Foundation and ingestion | 68 | 0 | 68 |
+| Database engineering | 144 | 32 | 176 |
+| Quantitative analytics | 685 | 50 | 735 |
+| Portfolio intelligence | 1,183 | 68 | 1,251 |
 
 All benchmarks represent local development results.
 
-Execution times depend on hardware, network conditions,
-provider availability, database state, and caching.
+Execution times depend on hardware, network conditions, provider availability, database state, and caching.
+
+Historical financial examples are research outputs. Market data publication and redistribution rights must be reviewed before public distribution or deployment.
 
 ## Architecture
 
@@ -340,17 +570,41 @@ flowchart TD
     Q --> R
 
     R --> S[Structured Analytics Results]
-    S --> T[Command-Line Interface]
-    S -.-> U[Portfolio Optimization - Planned]
-    U -.-> V[Monte Carlo Simulation - Planned]
-    U -.-> W[Strategy Backtesting - Planned]
-    S -.-> X[Machine Learning - Planned]
-    S -.-> Y[FastAPI - Planned]
-    U -.-> Y
-    V -.-> Y
-    W -.-> Y
-    X -.-> Y
-    Y -.-> Z[React Dashboard - Planned]
+    S --> T[Analytics CLI]
+
+    K --> U[Portfolio Intelligence Service]
+    L --> U
+    Q --> U
+
+    U --> V[Expected Return Estimation]
+    U --> W[Portfolio Construction]
+    U --> X[Allocation Constraints]
+
+    V --> Y[Portfolio Optimization]
+    W --> Y
+    X --> Y
+
+    Y --> AA[Historical Portfolio Performance]
+    Y --> AB[Efficient Frontier]
+    Y --> AC[Risk Contributions]
+
+    AA --> AD[Structured Portfolio Results]
+    AB --> AD
+    AC --> AD
+
+    AD --> AE[Portfolio CLI]
+
+    AD -.-> AF[Monte Carlo Simulation - Planned]
+    AD -.-> AG[Strategy Backtesting - Planned]
+    S -.-> AH[Machine Learning - Planned]
+
+    S -.-> AI[FastAPI - Planned]
+    AD -.-> AI
+    AF -.-> AI
+    AG -.-> AI
+    AH -.-> AI
+
+    AI -.-> AJ[React Dashboard - Planned]
 ```
 
 ### Database Schemas
@@ -358,14 +612,14 @@ flowchart TD
 | Schema | Responsibility | Status |
 |---|---|---|
 | market | Asset metadata and historical observations | Implemented |
-| portfolio | Portfolio holdings and allocations | Reserved |
-| analytics | Persisted financial metrics and model results | Reserved |
+| portfolio | Future persistent portfolio holdings and allocations | Reserved |
+| analytics | Future persisted financial metrics and model results | Reserved |
 
-The quantitative analytics engine currently calculates
-financial results on demand.
+The quantitative analytics and portfolio intelligence engines currently calculate financial results on demand.
 
-Additional persistence tables will be introduced when required
-by future portfolio and analytical workflows.
+Additional persistence tables will be introduced when required by future portfolio and analytical workflows.
+
+The portfolio intelligence implementation does not require additional database migrations.
 
 ```mermaid
 erDiagram
@@ -413,12 +667,29 @@ erDiagram
 | dependence.py | Correlation, covariance, and portfolio risk |
 | service.py | Unified quantitative analytics interface |
 
-See [System Architecture](docs/architecture.md) for additional
-implementation details and design decisions.
+### Portfolio Intelligence Modules
 
-See [Analytics Methodology](docs/analytics.md) for mathematical
-definitions, statistical assumptions, implementation conventions,
-and financial calculation limitations.
+| Module | Responsibility |
+|---|---|
+| exceptions.py | Portfolio-specific exceptions |
+| validation.py | Asset, weight, and numerical validation |
+| constraints.py | Allocation bounds and feasibility checks |
+| allocation.py | Portfolio construction and capital allocation |
+| expected_returns.py | Expected return estimation |
+| returns.py | Historical portfolio returns and wealth |
+| performance.py | Portfolio-level performance and risk analytics |
+| optimization.py | Constrained numerical portfolio optimization |
+| frontier.py | Efficient frontier generation |
+| risk_contribution.py | Portfolio risk decomposition and diversification |
+| service.py | Unified portfolio intelligence interface |
+
+### Technical Documentation
+
+- [System Architecture](docs/architecture.md)
+- [Quantitative Analytics Methodology](docs/analytics.md)
+- [Portfolio Construction and Optimization](docs/portfolio.md)
+
+The documentation includes mathematical definitions, statistical assumptions, implementation conventions, architectural decisions, verification procedures, benchmarks, and financial calculation limitations.
 
 ## Supported Financial Assets
 
@@ -442,6 +713,7 @@ and financial calculation limitations.
 | Numerical computing | NumPy |
 | Financial data analysis | Pandas |
 | Statistical distributions | SciPy |
+| Numerical portfolio optimization | SciPy Optimize, SLSQP |
 | Columnar data storage | PyArrow, Parquet |
 | Configuration | Pydantic, Pydantic Settings |
 | Data ingestion | yfinance, Tenacity |
@@ -452,10 +724,11 @@ and financial calculation limitations.
 | Testing | Pytest, pytest-cov |
 | Code quality | Ruff |
 | Continuous integration | GitHub Actions |
+| Architecture documentation | Markdown, Mermaid |
 
 ### Planned
 
-- SciPy numerical portfolio optimization
+- Monte Carlo simulation and stochastic modelling
 - Statsmodels statistical modelling
 - Scikit-learn machine learning
 - FastAPI REST API
@@ -523,10 +796,9 @@ cp .env.example .env
 
 Configure a private PostgreSQL password in `.env`.
 
-Ensure POSTGRES_PASSWORD and the password in
-QUANTSCOPE_DATABASE_URL are consistent.
+Ensure POSTGRES_PASSWORD and the password in QUANTSCOPE_DATABASE_URL are consistent.
 
-Never commit the private .env file.
+Never commit the private `.env` file.
 
 ### Environment Verification
 
@@ -557,8 +829,7 @@ python -m alembic current
 python -m alembic check
 ```
 
-Database migrations are version-controlled and should be used
-instead of manually creating application tables.
+Database migrations are version-controlled and should be used instead of manually creating application tables.
 
 ### Historical Market Data Ingestion
 
@@ -576,7 +847,9 @@ python scripts/ingest_market_data.py --symbols AAPL MSFT SPY --start 2024-01-01 
 
 The start date is inclusive and the end date is exclusive.
 
-Historical datasets are stored locally under data/processed/.
+Historical datasets are stored locally under `data/processed/`.
+
+Market data ingestion is intended for local research and must comply with the applicable provider terms.
 
 ### Load Historical Data into PostgreSQL
 
@@ -590,8 +863,9 @@ Load selected assets:
 python scripts/load_market_database.py --symbols AAPL MSFT SPY --start 2020-01-01 --end 2025-01-01
 ```
 
-Only datasets matching the requested date-range filenames are
-loaded. Repeated execution does not produce duplicate records.
+Only datasets matching the requested date-range filenames are loaded.
+
+Repeated execution does not produce duplicate records.
 
 ### Verify Database Integrity
 
@@ -599,14 +873,11 @@ loaded. Repeated execution does not produce duplicate records.
 python scripts/verify_database_integrity.py --start 2020-01-01 --end 2025-01-01
 ```
 
-The verification script independently compares all supported
-assets for the requested period against their original Parquet
-datasets using a read-only database transaction.
+The verification script independently compares all supported assets for the requested period against their original Parquet datasets using a read-only database transaction.
 
 ## Running Quantitative Analytics
 
-The historical analytics CLI requires a configured PostgreSQL
-database containing the requested historical observations.
+The historical analytics CLI requires a configured PostgreSQL database containing the requested historical observations.
 
 ### Default Historical Analysis
 
@@ -630,10 +901,7 @@ The default configuration analyzes:
 python scripts/run_analytics.py --symbols AAPL MSFT SPY GLD TLT --start 2022-01-01 --end 2025-01-01 --risk-free-rate 0.03 --confidence-level 0.99 --initial-investment 25000
 ```
 
-This configuration analyzes five selected assets using a
-three-year historical period, a 3% annual risk-free rate,
-99% tail risk confidence, and a hypothetical initial
-investment of $25,000 per asset.
+This configuration analyzes five selected assets using a three-year historical period, a 3% annual risk-free rate, 99% tail risk confidence, and a hypothetical initial investment of $25,000 per asset.
 
 ### Available Command-Line Parameters
 
@@ -655,6 +923,7 @@ python scripts/run_analytics.py --help
 ```
 
 The annualization frequency is a calculation parameter.
+
 Changing it does not resample the daily historical dataset.
 
 ### Generated Analytical Datasets
@@ -694,16 +963,13 @@ Changing it does not resample the daily historical dataset.
 | parametric_expected_shortfall | Normal-distribution mean tail loss |
 | final_wealth | Final hypothetical investment value |
 
-Financial calculations retain decimal precision internally.
+Financial calculations retain floating-point decimal values internally.
 
-Percentage conversion and rounding are performed by the
-presentation layer.
+Percentage conversion and rounding are performed by the presentation layer.
 
-Drawdown duration is measured in trading observations rather
-than calendar days.
+Drawdown duration is measured in trading observations rather than calendar days.
 
-Tail risk measurements retain the daily frequency of the
-historical input data.
+Tail risk measurements retain the daily frequency of the historical input data.
 
 ### Independent Analytics Verification
 
@@ -737,8 +1003,445 @@ Verify financial dependence and portfolio volatility:
 python scripts/verify_financial_dependence.py
 ```
 
-These scripts compare calculated financial results against
-mathematical identities and independent numerical calculations.
+These scripts compare calculated financial results against mathematical identities and independent numerical calculations.
+
+## Running Portfolio Intelligence
+
+The portfolio intelligence CLI provides a configurable interface for portfolio construction, optimization, historical performance, efficient frontier generation, and risk decomposition.
+
+It requires a configured PostgreSQL database containing historical market data for the requested assets and date range.
+
+### Supported Portfolio Methods
+
+| Method | Description |
+|---|---|
+| equal_weight | Allocate capital uniformly across assets |
+| custom_weight | Use explicitly specified asset allocations |
+| minimum_variance | Minimize estimated portfolio variance |
+| maximum_sharpe | Maximize expected excess return per unit of volatility |
+| target_return | Minimize variance at a specified expected return |
+
+### Default Portfolio Analysis
+
+```bash
+python scripts/run_portfolio.py
+```
+
+The default configuration uses:
+
+- All 15 supported financial assets.
+- Historical observations from 2020 through 2024.
+- Equal-weight portfolio construction.
+- Constant-weight historical strategy.
+- Adjusted closing prices.
+- An initial portfolio capital of $10,000.
+- Historical arithmetic expected return estimation.
+- 252 return observations per year.
+- A zero annual risk-free rate.
+- A 95% tail risk confidence level.
+- A fully invested, long-only allocation.
+- 50 efficient frontier points.
+
+### Minimum-Variance Portfolio
+
+```bash
+python scripts/run_portfolio.py --method minimum_variance --max-weight 0.25
+```
+
+This configuration minimizes estimated portfolio variance while limiting each asset to a maximum allocation of 25%.
+
+### Maximum-Sharpe Portfolio
+
+```bash
+python scripts/run_portfolio.py --method maximum_sharpe --max-weight 0.25 --initial-capital 100000 --frontier-points 50
+```
+
+This configuration maximizes the expected Sharpe ratio subject to long-only allocation constraints.
+
+The current maximum-Sharpe implementation requires a sufficiently well-conditioned positive definite covariance matrix and at least one feasible portfolio with positive expected excess return.
+
+### Target-Return Portfolio
+
+```bash
+python scripts/run_portfolio.py --method target_return --target-return 0.20 --max-weight 0.25 --initial-capital 50000 --frontier-points 25
+```
+
+This configuration minimizes portfolio variance while targeting an expected annual arithmetic return of 20%.
+
+The specified target must lie within the feasible expected return range.
+
+The target is a model input rather than a guarantee of realized investment performance.
+
+### Custom-Weight Portfolio
+
+```bash
+python scripts/run_portfolio.py --symbols AAPL MSFT SPY GLD TLT --method custom_weight --weights AAPL=0.25 MSFT=0.25 SPY=0.20 GLD=0.20 TLT=0.10
+```
+
+Custom portfolio allocations must sum to one.
+
+The engine validates the provided asset labels and rejects invalid allocation totals rather than silently normalizing them.
+
+### Buy-and-Hold Portfolio
+
+```bash
+python scripts/run_portfolio.py --symbols AAPL MSFT SPY GLD TLT --method custom_weight --weights AAPL=0.25 MSFT=0.25 SPY=0.20 GLD=0.20 TLT=0.10 --strategy buy_and_hold --initial-capital 25000 --start 2022-01-01 --end 2025-01-01 --risk-free-rate 0.03 --confidence-level 0.99 --no-frontier
+```
+
+This configuration demonstrates custom allocation analysis with:
+
+- Five financial assets.
+- A three-year historical analysis period.
+- A hypothetical initial portfolio value of $25,000.
+- A buy-and-hold historical strategy.
+- A 3% annual risk-free rate.
+- A 99% tail risk confidence level.
+- Efficient frontier generation disabled.
+
+### Exponential Expected Return Estimation
+
+```bash
+python scripts/run_portfolio.py --expected-return-method exponential --exponential-span 60
+```
+
+The exponentially weighted estimator assigns greater importance to more recent historical return observations.
+
+The span controls the rate at which observation weights decay.
+
+It does not represent a fixed rolling window containing only the specified number of observations.
+
+### Disable Efficient Frontier Generation
+
+```bash
+python scripts/run_portfolio.py --method minimum_variance --max-weight 0.25 --no-frontier
+```
+
+Efficient frontier generation can be disabled when only portfolio allocation, optimization, historical performance, and risk decomposition are required.
+
+### Available Portfolio CLI Parameters
+
+| Parameter | Default | Description |
+|---|---|---|
+| --symbols | All supported assets | Financial asset universe |
+| --start | 2020-01-01 | Inclusive historical start date |
+| --end | 2025-01-01 | Exclusive historical end date |
+| --method | equal_weight | Portfolio construction method |
+| --strategy | constant_weight | Historical holding strategy |
+| --weights | None | Custom SYMBOL=WEIGHT allocations |
+| --initial-capital | 10000 | Initial total portfolio capital |
+| --periods-per-year | 252 | Annualization frequency |
+| --risk-free-rate | 0.0 | Annual risk-free rate |
+| --confidence-level | 0.95 | Tail risk confidence level |
+| --min-weight | 0.0 | Minimum individual asset weight |
+| --max-weight | 1.0 | Maximum individual asset weight |
+| --target-return | None | Expected return optimization target |
+| --expected-return-method | historical_mean | Expected return estimation method |
+| --exponential-span | 60 | Exponential weighting span |
+| --frontier-points | 50 | Requested efficient frontier points |
+| --no-frontier | Disabled | Skip frontier generation |
+| --price-field | adjusted_close | Historical price field |
+
+Display available portfolio arguments:
+
+```bash
+python scripts/run_portfolio.py --help
+```
+
+Financial rates and portfolio weights are expressed as decimal values.
+
+For example, 25% is represented as 0.25.
+
+## Portfolio Intelligence Python Interface
+
+The portfolio service provides a reusable programmatic interface for future quantitative modules and API integration.
+
+### Database-Backed Portfolio Analysis
+
+```python
+from datetime import date
+
+from quantscope.portfolio.constraints import PortfolioConstraints
+from quantscope.portfolio.service import (
+    PortfolioConfig,
+    analyze_market_portfolio,
+)
+
+config = PortfolioConfig(
+    method="maximum_sharpe",
+    strategy="constant_weight",
+    initial_capital=100000.0,
+    periods_per_year=252,
+    annual_risk_free_rate=0.0,
+    confidence_level=0.95,
+    constraints=PortfolioConstraints(
+        min_weight=0.0,
+        max_weight=0.25,
+    ),
+    frontier_points=50,
+)
+
+result = analyze_market_portfolio(
+    symbols=["AAPL", "MSFT", "SPY", "GLD", "TLT"],
+    start=date(2020, 1, 1),
+    end=date(2025, 1, 1),
+    config=config,
+)
+
+print(result.weights)
+print(result.expected_portfolio_return)
+print(result.expected_portfolio_volatility)
+print(result.expected_sharpe_ratio)
+print(result.asset_summary)
+print(result.performance.final_wealth)
+print(result.frontier.points)
+```
+
+### Database-Independent Portfolio Analysis
+
+The portfolio engine can also analyze an existing historical price DataFrame without retrieving data from PostgreSQL.
+
+```python
+import pandas as pd
+
+from quantscope.portfolio.service import (
+    PortfolioConfig,
+    analyze_portfolio,
+)
+
+prices = pd.DataFrame(
+    {
+        "ASSET_A": [100.0, 102.0, 101.0, 105.0, 108.0],
+        "ASSET_B": [100.0, 101.0, 103.0, 102.0, 106.0],
+    }
+)
+
+config = PortfolioConfig(
+    method="equal_weight",
+    initial_capital=10000.0,
+    include_frontier=False,
+)
+
+result = analyze_portfolio(
+    prices,
+    config=config,
+)
+
+print(result.weights)
+print(result.performance.wealth)
+print(result.risk_contributions.contributions)
+```
+
+The example uses synthetic historical prices for software demonstration purposes.
+
+### Structured Portfolio Results
+
+| Attribute | Description |
+|---|---|
+| config | Portfolio analysis configuration |
+| prices | Historical asset price matrix |
+| asset_returns | Historical asset return matrix |
+| expected_returns | Estimated annual asset returns |
+| annualized_covariance | Annualized covariance matrix |
+| weights | Validated portfolio allocations |
+| capital_allocations | Monetary asset allocations |
+| expected_portfolio_return | Estimated portfolio return |
+| expected_portfolio_volatility | Estimated portfolio volatility |
+| expected_sharpe_ratio | Expected risk-adjusted return |
+| minimum_feasible_return | Minimum feasible expected return |
+| maximum_feasible_return | Maximum feasible expected return |
+| performance | Historical portfolio performance results |
+| risk_contributions | Risk decomposition and concentration statistics |
+| optimization | Optional optimizer result |
+| frontier | Optional efficient frontier result |
+| asset_summary | Asset-level portfolio composition |
+
+### Portfolio Asset Summary
+
+| Column | Description |
+|---|---|
+| weight | Asset allocation |
+| capital_allocation | Monetary asset allocation |
+| expected_return | Estimated annual asset return |
+| expected_return_contribution | Asset contribution to expected portfolio return |
+| asset_volatility | Annualized individual asset volatility |
+| variance_contribution | Asset contribution to portfolio variance |
+| component_risk_contribution | Asset contribution to portfolio volatility |
+| percentage_risk_contribution | Relative contribution to portfolio volatility |
+
+### Efficient Frontier Results
+
+The efficient frontier service provides two aligned DataFrames.
+
+The points DataFrame contains:
+
+- Target expected return.
+- Achieved expected return.
+- Portfolio variance.
+- Portfolio volatility.
+- Expected Sharpe ratio.
+- Solver iteration count.
+
+The weights DataFrame contains the corresponding asset allocation for each generated portfolio.
+
+The default frontier contains 50 requested points.
+
+Supported point counts range from 2 to 500.
+
+Degenerate return ranges may produce a single distinct frontier point.
+
+### Historical Portfolio Strategies
+
+#### Constant Weight
+
+Portfolio allocations are restored at each return observation.
+
+The periodic portfolio return is the weighted sum of the corresponding asset returns:
+
+$$
+r_{p,t} = \sum_{i=1}^{n} w_i r_{i,t}
+$$
+
+Portfolio wealth is calculated through compounding:
+
+$$
+V_t = V_0 \prod_{k=1}^{t}(1+r_{p,k})
+$$
+
+#### Buy and Hold
+
+Initial allocations are held without rebalancing.
+
+Historical wealth is calculated using the relative price evolution of the initially allocated assets:
+
+$$
+V_t = V_0 \sum_{i=1}^{n}w_i\frac{P_{i,t}}{P_{i,0}}
+$$
+
+Asset weights evolve over time.
+
+When adjusted closing prices are used, the calculation represents total-return exposure rather than literal fixed-share holdings with cash dividends.
+
+## Portfolio Mathematical Methodology
+
+### Expected Portfolio Return
+
+$$
+E[R_p] = w^T\mu
+$$
+
+### Portfolio Variance
+
+$$
+\sigma_p^2 = w^T\Sigma w
+$$
+
+### Portfolio Volatility
+
+$$
+\sigma_p = \sqrt{w^T\Sigma w}
+$$
+
+### Expected Sharpe Ratio
+
+$$
+S_p = \frac{w^T\mu-R_f}{\sqrt{w^T\Sigma w}}
+$$
+
+### Allocation Constraints
+
+$$
+\sum_{i=1}^{n}w_i = 1
+$$
+
+$$
+w_{\min} \leq w_i \leq w_{\max}
+$$
+
+### Risk Contribution
+
+Marginal contribution to portfolio volatility:
+
+$$
+MRC_i = \frac{(\Sigma w)_i}{\sigma_p}
+$$
+
+Component contribution:
+
+$$
+CRC_i = w_i MRC_i
+$$
+
+Percentage contribution:
+
+$$
+PCR_i = \frac{CRC_i}{\sigma_p}
+$$
+
+Component risk contributions reconcile with total portfolio volatility:
+
+$$
+\sum_{i=1}^{n}CRC_i = \sigma_p
+$$
+
+### Diversification Ratio
+
+$$
+DR = \frac{\sum_{i=1}^{n}w_i\sigma_i}{\sigma_p}
+$$
+
+### Concentration Index
+
+$$
+HHI = \sum_{i=1}^{n}w_i^2
+$$
+
+### Effective Asset Count
+
+$$
+N_{\mathrm{effective}} = \frac{1}{HHI}
+$$
+
+See [Portfolio Construction and Optimization](docs/portfolio.md) for detailed optimization objectives, numerical methodology, statistical assumptions, and implementation limitations.
+
+## Independent Portfolio Verification
+
+Verify expected portfolio returns and historical investment growth:
+
+```bash
+python scripts/verify_portfolio_returns.py
+```
+
+Verify portfolio performance, historical holding strategies, and risk analytics:
+
+```bash
+python scripts/verify_portfolio_performance.py
+```
+
+Verify constrained portfolio optimization:
+
+```bash
+python scripts/verify_portfolio_optimization.py
+```
+
+Verify efficient frontier generation and portfolio risk contributions:
+
+```bash
+python scripts/verify_portfolio_frontier.py
+```
+
+### Verification Coverage
+
+| Verification Script | Mathematical Checks |
+|---|---:|
+| Portfolio returns | 9 |
+| Portfolio performance | 14 |
+| Portfolio optimization | 25 |
+| Efficient frontier and risk contributions | 25 |
+| Total | 73 |
+
+All 73 dedicated portfolio mathematical verification checks passed against the local historical financial dataset.
+
+These checks supplement the automated unit and PostgreSQL integration tests.
 
 ## Testing
 
@@ -754,10 +1457,28 @@ Generate a coverage report:
 python -m pytest tests/unit --cov=quantscope --cov-report=term-missing --cov-fail-under=90
 ```
 
-Execute only the analytics unit tests in PowerShell:
+Execute only the analytics unit tests:
 
-```powershell
+```bash
 python -m pytest tests/unit -k analytics -v
+```
+
+Execute only the portfolio unit tests:
+
+```bash
+python -m pytest tests/unit -k portfolio -v
+```
+
+Execute portfolio numerical edge-case tests:
+
+```bash
+python -m pytest tests/unit/test_portfolio_edge_cases.py -v
+```
+
+Execute portfolio optimization tests:
+
+```bash
+python -m pytest tests/unit/test_portfolio_optimization.py -v
 ```
 
 ### PostgreSQL Integration Tests
@@ -792,6 +1513,12 @@ Execute only analytics integration tests:
 python -m pytest tests/integration/test_analytics_integration.py -v
 ```
 
+Execute only portfolio integration tests:
+
+```bash
+python -m pytest tests/integration/test_portfolio_integration.py -v
+```
+
 Run the complete test suite:
 
 ```bash
@@ -816,13 +1543,13 @@ On Linux or macOS:
 unset QUANTSCOPE_TEST_DATABASE_URL
 ```
 
-Integration tests use synthetic financial observations and
-a separate database on port 5435.
+Integration tests use synthetic financial observations and a separate database on port 5435.
 
-The test credentials are intentionally disposable and must
-not be reused in development or production environments.
+The test credentials are intentionally disposable and must not be reused in development or production environments.
 
 Automated tests do not require live market data downloads.
+
+The development database on port 5434 must not be used as the disposable integration testing database.
 
 ### Code Quality
 
@@ -830,6 +1557,12 @@ Automated tests do not require live market data downloads.
 ruff check src tests scripts migrations
 ruff format --check src tests scripts migrations
 python -m pip check
+```
+
+Automatically format project Python files:
+
+```bash
+ruff format src tests scripts migrations
 ```
 
 ### Continuous Integration
@@ -842,6 +1575,10 @@ The GitHub Actions workflow is configured to perform:
 - PostgreSQL integration testing on Linux
 - Alembic migration verification
 - Minimum 90% code coverage enforcement
+
+The latest local development checkpoint contains 1,251 passing automated tests with 97.47% combined code coverage.
+
+GitHub Actions results are reported separately through the repository CI workflow.
 
 ## Project Structure
 
@@ -872,38 +1609,76 @@ QuantScope/
 |   |   |-- tail_risk.py
 |   |   `-- validation.py
 |   |-- portfolio/
+|   |   |-- allocation.py
+|   |   |-- constraints.py
+|   |   |-- exceptions.py
+|   |   |-- expected_returns.py
+|   |   |-- frontier.py
+|   |   |-- optimization.py
+|   |   |-- performance.py
+|   |   |-- returns.py
+|   |   |-- risk_contribution.py
+|   |   |-- service.py
+|   |   `-- validation.py
 |   |-- simulation/
 |   |-- backtesting/
 |   |-- ml/
 |   `-- api/
 |-- frontend/
 |-- data/
+|   |-- raw/
+|   `-- processed/
 |-- tests/
 |   |-- unit/
+|   |   |-- test_portfolio_edge_cases.py
+|   |   |-- test_portfolio_foundation.py
+|   |   |-- test_portfolio_frontier.py
+|   |   |-- test_portfolio_optimization.py
+|   |   |-- test_portfolio_performance.py
+|   |   |-- test_portfolio_returns.py
+|   |   |-- test_portfolio_risk_contribution.py
+|   |   `-- test_portfolio_service.py
 |   `-- integration/
+|       |-- test_analytics_integration.py
+|       |-- test_database_integration.py
+|       |-- test_loader_integration.py
+|       `-- test_portfolio_integration.py
 |-- notebooks/
 |-- scripts/
 |   |-- ingest_market_data.py
 |   |-- load_market_database.py
 |   |-- run_analytics.py
+|   |-- run_portfolio.py
+|   |-- verify_environment.py
 |   |-- verify_analytics_data.py
 |   |-- verify_database.py
 |   |-- verify_database_integrity.py
 |   |-- verify_financial_returns.py
 |   |-- verify_financial_performance.py
 |   |-- verify_financial_risk.py
-|   `-- verify_financial_dependence.py
+|   |-- verify_financial_dependence.py
+|   |-- verify_portfolio_returns.py
+|   |-- verify_portfolio_performance.py
+|   |-- verify_portfolio_optimization.py
+|   `-- verify_portfolio_frontier.py
 |-- docs/
 |   |-- architecture.md
-|   `-- analytics.md
+|   |-- analytics.md
+|   `-- portfolio.md
 |-- migrations/
 |-- .github/workflows/
+|-- .env.example
+|-- .gitignore
 |-- alembic.ini
 |-- compose.yml
 |-- compose.test.yml
 |-- pyproject.toml
 `-- requirements-dev.lock.txt
 ```
+
+The project structure highlights the principal implemented modules and portfolio test files.
+
+Some package initialization files and supporting test utilities are omitted for readability.
 
 ## Development Roadmap
 
@@ -941,103 +1716,215 @@ QuantScope/
 
 ### Portfolio Intelligence
 
-- [ ] Portfolio construction
-- [ ] Portfolio weight and allocation constraints
-- [ ] Expected return estimation
-- [ ] Equal-weight portfolio strategy
-- [ ] Minimum-variance portfolio optimization
-- [ ] Maximum-Sharpe portfolio optimization
-- [ ] Efficient frontier generation
-- [ ] Portfolio risk contribution analysis
+- [x] Portfolio exceptions and input validation
+- [x] Portfolio weight and allocation constraints
+- [x] Allocation feasibility validation
+- [x] Equal-weight portfolio construction
+- [x] Custom-weight portfolio construction
+- [x] Monetary capital allocation
+- [x] Historical arithmetic expected return estimation
+- [x] Exponentially weighted expected return estimation
+- [x] Constant-weight historical portfolio analysis
+- [x] Buy-and-hold historical portfolio analysis
+- [x] Historical portfolio wealth calculations
+- [x] Portfolio performance and risk analytics
+- [x] Minimum-variance portfolio optimization
+- [x] Maximum-Sharpe portfolio optimization
+- [x] Target-return portfolio optimization
+- [x] Feasible expected return range estimation
+- [x] Efficient frontier generation
+- [x] Portfolio risk contribution analysis
+- [x] Diversification ratio
+- [x] Portfolio concentration index
+- [x] Effective asset count
+- [x] Unified portfolio intelligence service
+- [x] Portfolio command-line interface
+- [x] Portfolio numerical edge-case testing
+- [x] PostgreSQL portfolio integration testing
+- [x] Portfolio technical documentation
 
-### Simulation and Backtesting
+### Monte Carlo Simulation
 
-- [ ] Monte Carlo simulations
+- [ ] Simulation configuration and validation
+- [ ] Reproducible random number generation
+- [ ] Parametric return simulation
+- [ ] Multivariate correlated return simulation
+- [ ] Historical bootstrap simulation
+- [ ] Portfolio wealth path generation
 - [ ] Portfolio outcome distributions
+- [ ] Probabilistic risk measurements
+- [ ] Loss probability estimation
+- [ ] Simulation percentile analysis
+- [ ] Scenario and sensitivity analysis
+- [ ] Unified simulation service
+- [ ] Simulation command-line interface
+- [ ] Simulation testing and mathematical verification
+
+### Strategy Backtesting
+
 - [ ] Historical strategy backtesting
+- [ ] Chronological estimation windows
+- [ ] Out-of-sample portfolio evaluation
+- [ ] Look-ahead bias prevention
 - [ ] Portfolio rebalancing strategies
+- [ ] Periodic portfolio reoptimization
+- [ ] Portfolio turnover calculations
 - [ ] Transaction cost modelling
 - [ ] Benchmark comparison
+- [ ] Historical strategy performance reports
+- [ ] Backtesting service
+- [ ] Backtesting verification and testing
 
 ### Machine Learning
 
 - [ ] Financial feature engineering
 - [ ] Time-series validation
-- [ ] Volatility forecasting
+- [ ] Baseline volatility models
+- [ ] Machine learning volatility forecasting
 - [ ] Model performance evaluation
+- [ ] Forecast comparison
 - [ ] Model persistence
+- [ ] Model inference service
 
-### Full-Stack Application
+### Backend Application
 
 - [ ] FastAPI REST API
 - [ ] API request and response validation
+- [ ] Market data endpoints
+- [ ] Financial analytics endpoints
+- [ ] Portfolio intelligence endpoints
+- [ ] Simulation endpoints
+- [ ] Backtesting endpoints
+- [ ] Machine learning inference endpoints
+- [ ] API error handling
+- [ ] API documentation
+- [ ] API integration testing
+- [ ] Resource limits and operational safeguards
+
+### Frontend Application
+
 - [ ] Interactive React dashboard
+- [ ] Responsive application layout
 - [ ] Historical market visualizations
+- [ ] Financial performance visualizations
 - [ ] Financial risk visualizations
 - [ ] Asset correlation heatmaps
+- [ ] Portfolio allocation visualizations
 - [ ] Interactive portfolio optimization
+- [ ] Interactive efficient frontier
+- [ ] Portfolio risk contribution visualizations
 - [ ] Monte Carlo simulation interface
 - [ ] Historical backtesting interface
-- [ ] Production application deployment
+- [ ] Machine learning forecast visualization
+- [ ] Frontend automated testing
+
+### Production Deployment
+
+- [ ] Production application configuration
+- [ ] Market data licensing and usage rights review
+- [ ] Production database configuration
+- [ ] Backend containerization
+- [ ] Frontend production build
+- [ ] Security and operational configuration
+- [ ] Application deployment
+- [ ] Production health monitoring
+- [ ] Final project documentation
+- [ ] Public demonstration environment
 
 ## Data Sources and Limitations
 
-The initial development provider uses Yahoo Finance through
-the yfinance library for research and development purposes.
+The initial development provider uses Yahoo Finance through the yfinance library for research and development purposes.
 
 Downloaded financial datasets are excluded from version control.
 
-The current historical universe contains 15 USD-denominated
-financial instruments and covers five years of daily observations.
+The current historical universe contains 15 USD-denominated financial instruments and covers five years of daily observations.
 
-Database integrity verification confirms that persisted
-financial observations match the local source datasets.
+Database integrity verification confirms that persisted financial observations match the local source datasets.
+
 It does not establish independent market price accuracy.
 
-Trading calendar completeness has not been independently
-verified against an official exchange calendar.
+Trading calendar completeness has not been independently verified against an official exchange calendar.
 
-Historical prices have not been reconciled against an
-independent market data provider.
+Historical prices have not been reconciled against an independent market data provider.
 
-Financial and statistical limitations include:
+### Financial and Statistical Limitations
 
 - Historical performance does not predict future returns.
 - Asset correlations may change across estimation periods.
 - Annualized estimates depend on statistical assumptions.
 - Normal distribution models may underestimate extreme risks.
-- Parametric loss estimates may exceed economically feasible
-  losses for an unleveraged investment.
+- Parametric loss estimates may exceed economically feasible losses for an unleveraged investment.
 - Historical tail risk estimates depend on sample size.
 - Annualization from short historical periods may be misleading.
-- The unified analytics service currently requires all
-  mandatory financial metrics to be mathematically defined.
-- Nearly constant returns and extreme floating-point inputs
-  require additional numerical hardening.
+- The unified asset analytics service currently requires all mandatory financial metrics to be mathematically defined.
+- Nearly constant returns and extreme floating-point inputs require additional numerical hardening.
 - Missing observations are not silently interpolated.
-- Missing trading sessions shared by every asset are not
-  independently detected using an official exchange calendar.
-- Transaction costs, taxes, and market impact are not included
-  in the current analytics engine.
-- Portfolio covariance calculations are not a complete
-  investment strategy backtest.
+- Missing trading sessions shared by every asset are not independently detected using an official exchange calendar.
+- Transaction costs, taxes, and market impact are not included in the current analytics engine.
 
-Public deployment requires an appropriate market data provider,
-suitable usage rights, and additional operational security.
+### Portfolio Optimization Limitations
 
-The dependency snapshot records the local Windows development
-environment and is not a fully portable dependency lockfile.
+- Expected return estimates are uncertain statistical inputs.
+- Historical arithmetic expected returns are not guaranteed realized returns.
+- Covariance estimates are sensitive to historical observation periods.
+- Historical optimized performance is currently evaluated in-sample.
+- No out-of-sample strategy profitability has been established.
+- The portfolio optimization engine currently supports long-only, fully invested portfolios.
+- Short selling, leverage, and cash allocations are not supported.
+- Allocation constraints are uniform across assets.
+- Asset-specific constraint customization is not yet implemented.
+- Maximum-Sharpe optimization requires positive feasible expected excess return.
+- Maximum-Sharpe optimization rejects certain singular and poorly conditioned covariance matrices.
+- Covariance regularization is not yet implemented.
+- Efficient frontiers are discrete numerical approximations.
+- Degenerate covariance cases may require additional dominance filtering.
+- Near-degenerate optimization inputs require further numerical hardening.
+- Risk contribution measurements describe the specified initial allocation rather than evolving buy-and-hold exposures.
+- Effective asset count measures concentration rather than statistical independence.
+- Historical and expected Sharpe ratios use slightly different annual risk-free rate conventions.
+- Frozen result dataclasses do not make contained pandas objects immutable.
+- Some defensive numerical error branches remain untested.
+
+### Historical Strategy Limitations
+
+- Constant-weight portfolios assume rebalancing at every return observation.
+- Buy-and-hold calculations using adjusted closing prices represent total-return exposure.
+- Real-world trading execution is not simulated.
+- Fractional share restrictions are not modeled.
+- Transaction fees and taxes are excluded.
+- Historical portfolio analysis is not a complete investment strategy backtest.
+- Survivorship and asset selection biases may affect historical comparisons.
+- Chronological portfolio estimation and out-of-sample evaluation remain planned.
+
+### Deployment Limitations
+
+Public deployment requires an appropriate market data provider, suitable usage rights, and additional operational security.
+
+The right to redistribute historical market data and publish derived financial outputs must be reviewed before public distribution.
+
+The current application is intended for local development and quantitative research.
+
+Production API serialization, authentication requirements, computational resource limits, and deployment safeguards have not yet been implemented.
+
+The dependency snapshot records the local Windows development environment and is not a fully portable dependency lockfile.
+
+## Next Development Phase
+
+The next planned development phase is Monte Carlo simulation.
+
+The simulation engine will extend the existing financial analytics and portfolio intelligence infrastructure with stochastic return generation, correlated asset simulations, historical bootstrap techniques, portfolio wealth distributions, and probabilistic risk analysis.
+
+Future strategy backtesting will introduce chronological estimation windows, periodic portfolio reoptimization, realistic rebalancing schedules, transaction cost modelling, and explicit controls against look-ahead bias.
 
 ## Disclaimer
 
 QuantScope is a financial research and analytics project.
 
-It does not provide personalized investment advice, execute
-real-money trades, or guarantee investment performance.
+It does not provide personalized investment advice, execute real-money trades, or guarantee investment performance.
 
-All financial calculations, historical analyses, risk estimates,
-and future optimization results are intended for educational,
-research, and software engineering purposes.
+All financial calculations, historical analyses, risk estimates, portfolio optimization results, and future simulation outputs are intended for educational, research, and software engineering purposes.
+
+Historical optimization results should not be interpreted as recommendations to purchase or sell specific financial assets.
 
 ## Author
 
@@ -1049,5 +1936,4 @@ Master's Student in Data Science - TU Wien
 
 ---
 
-Developed as an independent quantitative finance and data
-science engineering project.
+Developed as an independent quantitative finance and data science engineering project.

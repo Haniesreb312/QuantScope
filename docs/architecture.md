@@ -710,3 +710,114 @@ optimization, and efficient frontier generation.
 See [Analytics Methodology](analytics.md) for detailed
 financial definitions and current limitations.
 
+## Portfolio Intelligence Layer
+
+The portfolio intelligence layer extends the quantitative financial
+analytics engine with portfolio construction, constrained optimization,
+historical performance analysis, and risk decomposition.
+
+```mermaid
+flowchart TD
+    A[Market Schema] --> B[Historical Market Data Retrieval]
+    B --> C[Quantitative Analytics Engine]
+    C --> D[Expected Return Estimation]
+    C --> E[Annualized Covariance Matrix]
+    F[Portfolio Configuration] --> G[Portfolio Intelligence Service]
+    D --> G
+    E --> G
+    G --> H[Portfolio Construction]
+    G --> I[Constrained Optimization]
+    G --> J[Efficient Frontier]
+    H --> K[Historical Performance]
+    I --> K
+    H --> L[Risk Decomposition]
+    I --> L
+    K --> M[Structured Portfolio Results]
+    L --> M
+    J --> M
+    M --> N[Portfolio CLI]
+    M -.-> O[Future Monte Carlo Simulation]
+    M -.-> P[Future Backtesting Engine]
+    M -.-> Q[Future FastAPI Backend]
+    Q -.-> R[Future React Dashboard]
+```
+
+### Architectural Responsibilities
+
+The portfolio layer is organized into independent modules for:
+
+- Portfolio validation and domain-specific exceptions.
+- Allocation constraints and feasibility checks.
+- Equal-weight and custom-weight portfolio construction.
+- Expected return estimation.
+- Historical portfolio returns and investment growth.
+- Portfolio-level financial performance.
+- Constrained numerical optimization.
+- Efficient frontier generation.
+- Portfolio risk decomposition.
+- Unified application-level portfolio analysis.
+
+### Design Principles
+
+The portfolio intelligence layer follows the existing architectural
+principles of QuantScope:
+
+- Separation of financial calculations and presentation.
+- Reuse of the established quantitative analytics engine.
+- Explicit numerical and financial validation.
+- Label-based alignment of asset weights and covariance matrices.
+- Configurable financial and allocation assumptions.
+- Deterministic calculations for fixed historical inputs.
+- Explicit handling of infeasible optimization problems.
+- Independent validation of numerical solver results.
+- Structured application-level result objects.
+- Isolated database integration testing.
+
+### Persistence Strategy
+
+Portfolio calculations currently execute on demand.
+
+The existing market schema supplies historical financial observations.
+The portfolio and analytics schemas remain available for future
+persistent configurations and analytical results.
+
+No additional database migration is required for the portfolio layer.
+
+### Application Integration
+
+The unified portfolio service provides a reusable interface for
+future API endpoints and frontend visualizations.
+
+Expected return estimation, historical performance, optimization,
+efficient frontiers, and risk decomposition can be accessed without
+duplicating financial calculations in the application layer.
+
+Frontier generation can be disabled when it is not required,
+reducing unnecessary computational work.
+
+### Testing and Verification
+
+The portfolio development phase introduced 498 unit tests and
+18 PostgreSQL integration tests.
+
+At this checkpoint, QuantScope contains 1251 passing automated tests
+with 97.47% combined code coverage.
+
+Historical market database integrity was independently verified
+following integration testing.
+
+### Future Extensions
+
+The portfolio layer will provide foundational functionality for:
+
+- Monte Carlo portfolio simulation.
+- Historical strategy backtesting.
+- Chronological portfolio reoptimization.
+- Transaction cost modeling.
+- Machine learning-assisted financial estimation.
+- Interactive portfolio visualization.
+- Persistent portfolio configurations.
+
+See [Portfolio Construction and Optimization](portfolio.md)
+for detailed mathematical methodology, usage examples, benchmarks,
+verification procedures, and implementation limitations.
