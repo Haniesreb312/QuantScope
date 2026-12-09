@@ -5,8 +5,8 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Tests](https://img.shields.io/badge/tests-1251%20passed-brightgreen)
-![Coverage](https://img.shields.io/badge/coverage-97.47%25-brightgreen)
+![Tests](https://img.shields.io/badge/tests-2167%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-96.60%25-brightgreen)
 ![CI](https://github.com/Haniesreb312/QuantScope/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-active%20development-orange)
 
@@ -22,13 +22,15 @@ The long-term objective is to provide an interactive financial research platform
 
 QuantScope is currently in active development.
 
-The financial data engineering, PostgreSQL database, quantitative financial analytics, and portfolio intelligence layers have been implemented and tested using five years of historical market data across 15 financial assets.
+The financial data engineering, PostgreSQL database, quantitative financial analytics, portfolio intelligence, and Monte Carlo simulation layers have been implemented and tested using five years of historical market data across 15 financial assets.
 
 The quantitative analytics engine calculates 16 financial metrics per asset and generates 11 analytical DataFrames.
 
 The portfolio intelligence engine provides constrained portfolio optimization, historical portfolio performance analysis, efficient frontier generation, risk contribution analysis, and diversification measurements.
 
-Both engines expose reusable application-level services and configurable command-line interfaces.
+The Monte Carlo engine supports correlated GBM, joint historical bootstrap, portfolio wealth projections, probabilistic risk analytics, and hypothetical scenario analysis.
+
+All three analytical engines expose reusable application-level services and configurable command-line interfaces.
 
 ### Current Engineering Statistics
 
@@ -37,15 +39,19 @@ Both engines expose reusable application-level services and configurable command
 | Supported financial assets | 15 |
 | Historical market observations | 18,870 |
 | Historical analysis period | 2020-2024 |
-| Unit tests | 1,183 passed |
-| PostgreSQL integration tests | 68 passed |
-| Total automated tests | 1,251 passed |
-| Combined code coverage | 97.47% |
+| Unit tests | 2,069 passed |
+| PostgreSQL integration tests | 98 passed |
+| Total automated tests | 2,167 passed |
+| Combined code coverage | 96.60% |
 | Minimum CI coverage requirement | 90% |
 | Portfolio construction methods | 5 |
 | Historical portfolio strategies | 2 |
 | Expected return estimation methods | 2 |
 | Default efficient frontier points | 50 |
+| Simulation models | 2 |
+| Simulation-specific tests | 916 passed |
+| Predefined simulation scenarios | 5 |
+| Default Monte Carlo paths | 10,000 |
 | Database numerical discrepancies | 0 |
 
 ## Implemented Features
@@ -240,6 +246,26 @@ Both engines expose reusable application-level services and configurable command
 - Configurable portfolio command-line interface
 - Foundation for future FastAPI integration
 
+### Monte Carlo Simulation Engine
+
+- Historical GBM calibration and positive semidefinite covariance factorization
+- Correlated multivariate log-return generation
+- Joint historical bootstrap sampling
+- Reproducible PCG64 random generation and effective seed replay
+- Constant-weight and buy-and-hold wealth paths
+- Integration with five portfolio allocation methods
+- Batched return generation and per-request resource limits
+- Terminal wealth and return distributions
+- Pointwise wealth percentile bands and mean wealth paths
+- Probability of loss, profit, break-even, and target achievement
+- Monte Carlo sampling standard errors
+- Empirical terminal VaR and fractionally weighted Expected Shortfall
+- Path-dependent maximum drawdown analytics
+- Five predefined and custom hypothetical market scenarios
+- Database-independent and PostgreSQL-backed simulation services
+- Configurable Monte Carlo command-line interface
+- Automated CLI, numerical edge-case, and PostgreSQL integration tests
+
 ### Quality Assurance
 
 - Automated unit and integration tests
@@ -262,7 +288,7 @@ Both engines expose reusable application-level services and configurable command
 
 ## Engineering Benchmarks
 
-The following benchmarks represent observed local development results from December 5-7, 2026.
+The following benchmarks represent observed local development results from December 5-9, 2026.
 
 Execution times are local measurements and should not be interpreted as production performance guarantees.
 
@@ -498,27 +524,63 @@ The benchmark configurations differ in asset count, frontier settings, and finan
 
 These measurements should not be treated as directly comparable production latency benchmarks.
 
+### Monte Carlo Simulation Benchmark
+
+The default experiment uses 15 assets, historical adjusted prices from 2020 through 2024, 10,000 simulated paths, 252 return periods, equal weights, initial capital of 100,000, and seed 42.
+
+| Metric | Result |
+|---|---:|
+| Simulated asset observations | 37,800,000 |
+| Effective batch size | 529 |
+| Completed batches | 19 |
+| Retained portfolio wealth dimensions | 10,000 x 253 |
+| Retained wealth array memory | 19.30 MiB |
+| GBM generation and statistical verification | 1.3223 s |
+| Bootstrap generation and statistical verification | 1.5253 s |
+| Portfolio wealth verification | 5.1131 s |
+| Statistics and risk verification | 5.6530 s |
+| Scenario sensitivity verification | 14.7109 s |
+| Unified simulation service verification | 11.2733 s |
+
+These workloads include different verification operations and are not directly comparable pure generation benchmarks. Retained array memory excludes temporary arrays and other process memory.
+
+### Hypothetical Portfolio Risk Example
+
+The following local experiments use the same historical calibration period, equal-weight allocations, constant-weight rebalancing, 10,000 paths, 252 periods, and 95% risk confidence.
+
+| Metric | GBM Baseline | Bootstrap Baseline | Bootstrap Severe Stress |
+|---|---:|---:|---:|
+| Mean terminal wealth | 125,422.22 | 125,253.21 | 102,987.81 |
+| Median terminal wealth | 122,682.78 | 122,970.69 | 95,098.37 |
+| Probability of loss | 17.30% | 16.61% | 55.02% |
+| 95% terminal VaR | 14.09% | 13.47% | 52.83% |
+| 95% terminal Expected Shortfall | 21.13% | 20.68% | 60.13% |
+
+Severe stress assumes a -35 percentage-point annual log-return mean adjustment and a 2.0x volatility multiplier. These results are hypothetical model outputs, not forecasts or independent out-of-sample evidence.
+
 ### Automated Testing
 
-Local verification on December 7, 2026.
+Local verification on December 9, 2026.
 
 | Metric | Result |
 |---|---:|
 | Foundation and database unit tests | 144 passed |
 | Quantitative analytics unit tests | 541 passed |
 | Portfolio unit tests | 498 passed |
-| Total unit tests | 1,183 passed |
+| Simulation unit tests | 886 passed |
+| Total unit tests | 2,069 passed |
 | Database and loader integration tests | 32 passed |
 | Analytics integration tests | 18 passed |
 | Portfolio integration tests | 18 passed |
-| Total PostgreSQL integration tests | 68 passed |
-| Total automated tests | 1,251 passed |
-| Combined statement and branch coverage | 97.47% |
-| Complete test execution time | 30.07 seconds |
-| Python files compliant with formatting | 105 |
+| Simulation integration tests | 30 passed |
+| Total PostgreSQL integration tests | 98 passed |
+| Total automated tests | 2,167 passed |
+| Combined statement and branch coverage | 96.60% |
+| Complete test execution time | 67.90 seconds |
+| Python files compliant with formatting | 138 |
 | Numerical values verified | 150,960 |
 | Numerical discrepancies | 0 |
-| Database integrity verification time | 1.72 seconds |
+| Database integrity verification time | 6.37 seconds |
 
 ### Development Progress
 
@@ -528,6 +590,7 @@ Local verification on December 7, 2026.
 | Database engineering | 144 | 32 | 176 |
 | Quantitative analytics | 685 | 50 | 735 |
 | Portfolio intelligence | 1,183 | 68 | 1,251 |
+| Monte Carlo simulation | 2,069 | 98 | 2,167 |
 
 All benchmarks represent local development results.
 
@@ -594,13 +657,21 @@ flowchart TD
 
     AD --> AE[Portfolio CLI]
 
-    AD -.-> AF[Monte Carlo Simulation - Planned]
+    K --> AF[Monte Carlo Simulation Service]
+    AD --> AF
+    AF --> AK[GBM or Historical Bootstrap]
+    AK --> AL[Scenario Transformation]
+    AL --> AM[Batched Return Generation]
+    AM --> AN[Portfolio Wealth Paths]
+    AN --> AO[Simulation Statistics and Risk]
+    AO --> AP[Structured Simulation Results]
+    AP --> AQ[Simulation CLI]
     AD -.-> AG[Strategy Backtesting - Planned]
     S -.-> AH[Machine Learning - Planned]
 
     S -.-> AI[FastAPI - Planned]
     AD -.-> AI
-    AF -.-> AI
+    AP -.-> AI
     AG -.-> AI
     AH -.-> AI
 
@@ -615,11 +686,11 @@ flowchart TD
 | portfolio | Future persistent portfolio holdings and allocations | Reserved |
 | analytics | Future persisted financial metrics and model results | Reserved |
 
-The quantitative analytics and portfolio intelligence engines currently calculate financial results on demand.
+The quantitative analytics, portfolio intelligence, and Monte Carlo simulation engines currently calculate financial results on demand.
 
 Additional persistence tables will be introduced when required by future portfolio and analytical workflows.
 
-The portfolio intelligence implementation does not require additional database migrations.
+The portfolio intelligence and simulation implementations do not require additional database migrations. Simulation paths are retained in memory rather than persisted to the market database.
 
 ```mermaid
 erDiagram
@@ -683,11 +754,29 @@ erDiagram
 | risk_contribution.py | Portfolio risk decomposition and diversification |
 | service.py | Unified portfolio intelligence interface |
 
+### Monte Carlo Simulation Modules
+
+| Module | Responsibility |
+|---|---|
+| config.py | Simulation configuration and resource limits |
+| exceptions.py | Simulation-specific exceptions |
+| validation.py | Financial and batch input validation |
+| random.py | Reproducible random generation |
+| gbm.py | Historical log-return calibration |
+| multivariate.py | Correlated stochastic return generation |
+| bootstrap.py | Joint empirical return resampling |
+| portfolio.py | Portfolio wealth compounding |
+| statistics.py | Outcome distributions and percentile bands |
+| risk.py | Terminal loss and drawdown analytics |
+| scenarios.py | Hypothetical scenario transformations |
+| service.py | Unified simulation orchestration |
+
 ### Technical Documentation
 
 - [System Architecture](docs/architecture.md)
 - [Quantitative Analytics Methodology](docs/analytics.md)
 - [Portfolio Construction and Optimization](docs/portfolio.md)
+- [Monte Carlo Simulation](docs/simulation.md)
 
 The documentation includes mathematical definitions, statistical assumptions, implementation conventions, architectural decisions, verification procedures, benchmarks, and financial calculation limitations.
 
@@ -711,6 +800,7 @@ The documentation includes mathematical definitions, statistical assumptions, im
 |---|---|
 | Programming | Python 3.12 |
 | Numerical computing | NumPy |
+| Stochastic simulation | NumPy PCG64, symmetric eigenvalue decomposition, historical bootstrap |
 | Financial data analysis | Pandas |
 | Statistical distributions | SciPy |
 | Numerical portfolio optimization | SciPy Optimize, SLSQP |
@@ -728,7 +818,7 @@ The documentation includes mathematical definitions, statistical assumptions, im
 
 ### Planned
 
-- Monte Carlo simulation and stochastic modelling
+- Historical strategy backtesting
 - Statsmodels statistical modelling
 - Scikit-learn machine learning
 - FastAPI REST API
@@ -1443,6 +1533,115 @@ All 73 dedicated portfolio mathematical verification checks passed against the l
 
 These checks supplement the automated unit and PostgreSQL integration tests.
 
+## Monte Carlo Simulation and Scenario Analysis
+
+QuantScope includes a portfolio Monte Carlo simulation engine
+integrating historical market data, constrained portfolio optimization,
+correlated stochastic modeling, and probabilistic financial risk.
+
+### Simulation Capabilities
+
+- Multivariate Geometric Brownian Motion with calibrated covariance.
+- Joint historical bootstrap resampling.
+- Constant-weight and buy-and-hold portfolio strategies.
+- Equal, custom, and optimized portfolio allocations.
+- Reproducible random generation and effective seed reporting.
+- Batched simulation with configurable resource limits.
+- Terminal wealth distributions and percentile projections.
+- Probability of loss, profit, and target achievement.
+- Simulated Value at Risk and Expected Shortfall.
+- Maximum drawdown analysis.
+- Monte Carlo sampling standard errors.
+- Predefined and custom financial stress scenarios.
+
+### Run a simulation
+
+```bash
+python scripts/run_simulation.py
+```
+
+### Combine portfolio optimization and Monte Carlo simulation
+
+```bash
+python scripts/run_simulation.py --allocation maximum_sharpe --max-weight 0.25 --target-return 0.10
+```
+
+### Evaluate a hypothetical financial stress scenario
+
+```bash
+python scripts/run_simulation.py --method historical_bootstrap --scenario severe_stress
+```
+
+### Configure a custom portfolio
+
+```bash
+python scripts/run_simulation.py --symbols AAPL MSFT SPY --allocation custom_weight --weights AAPL=0.4 MSFT=0.3 SPY=0.3 --simulations 5000 --horizon 126
+```
+
+### Simulation Engineering Highlights
+
+The default 15-asset simulation generates 37.8 million individual
+asset return observations across 10,000 portfolio paths.
+
+Asset returns are generated in workload-limited batches. The retained
+portfolio wealth matrix occupies approximately 19.30 MiB, excluding
+temporary calculation arrays.
+
+Both return models have been independently verified against the
+locally stored historical market dataset.
+
+The Monte Carlo engine integrates directly with QuantScope's existing
+portfolio optimization service and PostgreSQL market data layer.
+
+All simulation outcomes are hypothetical and depend on historical
+calibration and model assumptions.
+
+### Python Service Example
+
+```python
+from datetime import date
+
+from quantscope.simulation.config import SimulationConfig
+from quantscope.simulation.service import simulate_market_portfolio
+
+result = simulate_market_portfolio(
+    symbols=["AAPL", "MSFT", "SPY"],
+    start=date(2020, 1, 1),
+    end=date(2025, 1, 1),
+    config=SimulationConfig(
+        num_simulations=1000,
+        horizon=63,
+        target_return=0.10,
+        seed=42,
+    ),
+)
+
+print(result.statistics.mean_terminal_wealth)
+print(result.statistics.probability_of_loss)
+print(result.risk.value_at_risk)
+print(result.risk.expected_shortfall)
+```
+
+The service also supports supplied historical price DataFrames through `simulate_portfolio()`.
+
+### Independent Simulation Verification
+
+```bash
+python scripts/verify_simulation_calibration.py
+python scripts/verify_simulation_multivariate.py
+python scripts/verify_simulation_bootstrap.py
+python scripts/verify_simulation_portfolio.py
+python scripts/verify_simulation_risk.py
+python scripts/verify_simulation_scenarios.py
+python scripts/verify_simulation_service.py
+```
+
+The verification scripts use the original locally ingested historical dataset. Automated tests use synthetic data and do not require live market downloads.
+
+See [Monte Carlo technical documentation](docs/simulation.md)
+for mathematical methodology, configuration, verification benchmarks,
+Python usage, and limitations.
+
 ## Testing
 
 ### Unit Tests
@@ -1481,6 +1680,12 @@ Execute portfolio optimization tests:
 python -m pytest tests/unit/test_portfolio_optimization.py -v
 ```
 
+Execute only simulation unit tests with strict warning enforcement:
+
+```bash
+python -m pytest tests/unit -k simulation -v -W error
+```
+
 ### PostgreSQL Integration Tests
 
 Start the isolated test database:
@@ -1517,6 +1722,18 @@ Execute only portfolio integration tests:
 
 ```bash
 python -m pytest tests/integration/test_portfolio_integration.py -v
+```
+
+Execute only simulation integration tests:
+
+```bash
+python -m pytest tests/integration/test_simulation_integration.py -v -W error
+```
+
+Execute all simulation-specific tests with the isolated test database running:
+
+```bash
+python -m pytest tests -k simulation -q -W error
 ```
 
 Run the complete test suite:
@@ -1576,7 +1793,7 @@ The GitHub Actions workflow is configured to perform:
 - Alembic migration verification
 - Minimum 90% code coverage enforcement
 
-The latest local development checkpoint contains 1,251 passing automated tests with 97.47% combined code coverage.
+The latest local development checkpoint contains 2,167 passing automated tests with 96.60% combined code coverage.
 
 GitHub Actions results are reported separately through the repository CI workflow.
 
@@ -1621,6 +1838,18 @@ QuantScope/
 |   |   |-- service.py
 |   |   `-- validation.py
 |   |-- simulation/
+|   |   |-- bootstrap.py
+|   |   |-- config.py
+|   |   |-- exceptions.py
+|   |   |-- gbm.py
+|   |   |-- multivariate.py
+|   |   |-- portfolio.py
+|   |   |-- random.py
+|   |   |-- risk.py
+|   |   |-- scenarios.py
+|   |   |-- service.py
+|   |   |-- statistics.py
+|   |   `-- validation.py
 |   |-- backtesting/
 |   |-- ml/
 |   `-- api/
@@ -1637,18 +1866,32 @@ QuantScope/
 |   |   |-- test_portfolio_performance.py
 |   |   |-- test_portfolio_returns.py
 |   |   |-- test_portfolio_risk_contribution.py
-|   |   `-- test_portfolio_service.py
+|   |   |-- test_portfolio_service.py
+|   |   |-- test_simulation_bootstrap.py
+|   |   |-- test_simulation_cli.py
+|   |   |-- test_simulation_edge_cases.py
+|   |   |-- test_simulation_foundation.py
+|   |   |-- test_simulation_gbm.py
+|   |   |-- test_simulation_multivariate.py
+|   |   |-- test_simulation_portfolio.py
+|   |   |-- test_simulation_risk.py
+|   |   |-- test_simulation_scenarios.py
+|   |   |-- test_simulation_service.py
+|   |   |-- test_simulation_statistics.py
+|   |   `-- test_simulation_validation.py
 |   `-- integration/
 |       |-- test_analytics_integration.py
 |       |-- test_database_integration.py
 |       |-- test_loader_integration.py
-|       `-- test_portfolio_integration.py
+|       |-- test_portfolio_integration.py
+|       `-- test_simulation_integration.py
 |-- notebooks/
 |-- scripts/
 |   |-- ingest_market_data.py
 |   |-- load_market_database.py
 |   |-- run_analytics.py
 |   |-- run_portfolio.py
+|   |-- run_simulation.py
 |   |-- verify_environment.py
 |   |-- verify_analytics_data.py
 |   |-- verify_database.py
@@ -1660,11 +1903,19 @@ QuantScope/
 |   |-- verify_portfolio_returns.py
 |   |-- verify_portfolio_performance.py
 |   |-- verify_portfolio_optimization.py
-|   `-- verify_portfolio_frontier.py
+|   |-- verify_portfolio_frontier.py
+|   |-- verify_simulation_bootstrap.py
+|   |-- verify_simulation_calibration.py
+|   |-- verify_simulation_multivariate.py
+|   |-- verify_simulation_portfolio.py
+|   |-- verify_simulation_risk.py
+|   |-- verify_simulation_scenarios.py
+|   `-- verify_simulation_service.py
 |-- docs/
 |   |-- architecture.md
 |   |-- analytics.md
-|   `-- portfolio.md
+|   |-- portfolio.md
+|   `-- simulation.md
 |-- migrations/
 |-- .github/workflows/
 |-- .env.example
@@ -1676,7 +1927,7 @@ QuantScope/
 `-- requirements-dev.lock.txt
 ```
 
-The project structure highlights the principal implemented modules and portfolio test files.
+The project structure highlights the principal implemented modules and selected portfolio and simulation test files.
 
 Some package initialization files and supporting test utilities are omitted for readability.
 
@@ -1745,20 +1996,20 @@ Some package initialization files and supporting test utilities are omitted for 
 
 ### Monte Carlo Simulation
 
-- [ ] Simulation configuration and validation
-- [ ] Reproducible random number generation
-- [ ] Parametric return simulation
-- [ ] Multivariate correlated return simulation
-- [ ] Historical bootstrap simulation
-- [ ] Portfolio wealth path generation
-- [ ] Portfolio outcome distributions
-- [ ] Probabilistic risk measurements
-- [ ] Loss probability estimation
-- [ ] Simulation percentile analysis
-- [ ] Scenario and sensitivity analysis
-- [ ] Unified simulation service
-- [ ] Simulation command-line interface
-- [ ] Simulation testing and mathematical verification
+- [x] Simulation configuration and validation
+- [x] Reproducible random number generation
+- [x] Parametric return simulation
+- [x] Multivariate correlated return simulation
+- [x] Historical bootstrap simulation
+- [x] Portfolio wealth path generation
+- [x] Portfolio outcome distributions
+- [x] Probabilistic risk measurements
+- [x] Loss probability estimation
+- [x] Simulation percentile analysis
+- [x] Scenario and sensitivity analysis
+- [x] Unified simulation service
+- [x] Simulation command-line interface
+- [x] Simulation testing and mathematical verification
 
 ### Strategy Backtesting
 
@@ -1896,6 +2147,22 @@ Historical prices have not been reconciled against an independent market data pr
 - Survivorship and asset selection biases may affect historical comparisons.
 - Chronological portfolio estimation and out-of-sample evaluation remain planned.
 
+### Monte Carlo Simulation Limitations
+
+- GBM assumes stationary parameters and independent normally distributed log-return increments across periods.
+- Historical bootstrap preserves contemporaneous empirical dependence, not temporal autocorrelation or volatility clustering.
+- Scenario parameters are hypothetical and preserve log-return correlations for positive volatility multipliers and nonconstant assets.
+- Portfolio optimization and simulation may share the same historical calibration sample.
+- Pointwise wealth percentile bands are not simultaneous confidence bands or individual paths.
+- Monte Carlo standard errors quantify sampling uncertainty conditional on the fitted model, not model uncertainty.
+- Small effective tail samples can produce unstable risk estimates.
+- Simulation targets represent total horizon returns, not annualized optimization targets.
+- Transaction costs, taxes, slippage, liquidity effects, and currency conversion are excluded.
+- Historical periods are assumed equally spaced; annualization frequency does not resample observations.
+- Per-request workload limits do not provide aggregate concurrent-request protection.
+- Read-only NumPy arrays and frozen dataclasses do not make all result objects deeply immutable.
+- Reproducibility depends on historical inputs, configuration, and the numerical environment.
+
 ### Deployment Limitations
 
 Public deployment requires an appropriate market data provider, suitable usage rights, and additional operational security.
@@ -1904,17 +2171,17 @@ The right to redistribute historical market data and publish derived financial o
 
 The current application is intended for local development and quantitative research.
 
-Production API serialization, authentication requirements, computational resource limits, and deployment safeguards have not yet been implemented.
+Production API serialization, authentication requirements, aggregate concurrent-request resource controls, and deployment safeguards have not yet been implemented.
 
 The dependency snapshot records the local Windows development environment and is not a fully portable dependency lockfile.
 
 ## Next Development Phase
 
-The next planned development phase is Monte Carlo simulation.
+The next planned development phase is historical strategy backtesting.
 
-The simulation engine will extend the existing financial analytics and portfolio intelligence infrastructure with stochastic return generation, correlated asset simulations, historical bootstrap techniques, portfolio wealth distributions, and probabilistic risk analysis.
+The backtesting engine will introduce chronological estimation windows, periodic portfolio reoptimization, realistic rebalancing schedules, transaction cost modelling, benchmark comparison, and explicit controls against look-ahead bias.
 
-Future strategy backtesting will introduce chronological estimation windows, periodic portfolio reoptimization, realistic rebalancing schedules, transaction cost modelling, and explicit controls against look-ahead bias.
+It will build on the completed financial analytics, portfolio intelligence, and Monte Carlo simulation services. Machine learning volatility forecasting, FastAPI integration, the React dashboard, and deployment remain subsequent phases.
 
 ## Disclaimer
 
@@ -1922,7 +2189,7 @@ QuantScope is a financial research and analytics project.
 
 It does not provide personalized investment advice, execute real-money trades, or guarantee investment performance.
 
-All financial calculations, historical analyses, risk estimates, portfolio optimization results, and future simulation outputs are intended for educational, research, and software engineering purposes.
+All financial calculations, historical analyses, risk estimates, portfolio optimization results, and hypothetical simulation outputs are intended for educational, research, and software engineering purposes.
 
 Historical optimization results should not be interpreted as recommendations to purchase or sell specific financial assets.
 

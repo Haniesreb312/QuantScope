@@ -1,4 +1,3 @@
-
 # QuantScope System Architecture
 
 ## 1. Architectural Approach
@@ -11,8 +10,10 @@ This approach minimizes infrastructure complexity during early
 development while preserving clear module boundaries.
 
 The system currently implements financial data ingestion,
-validation, Parquet persistence, relational database storage,
-and automated quality assurance.
+validation, Parquet persistence, PostgreSQL storage, quantitative
+financial analytics, portfolio construction and constrained optimization,
+Monte Carlo simulation, scenario analysis, and automated quality assurance.
+Backtesting, machine learning, REST API, and frontend remain planned.
 
 ## 2. System Data Flow
 
@@ -30,10 +31,21 @@ flowchart TD
     J --> K[PostgreSQL Market Schema]
     F --> L[Independent Integrity Verification]
     K --> L
-    K --> M[Quantitative Analytics - Planned]
-    M --> N[Application Services - Planned]
-    N --> O[REST API - Planned]
-    O --> P[Web Dashboard - Planned]
+    K --> M[Quantitative Analytics]
+    M --> N[Portfolio Intelligence]
+    K --> S[Monte Carlo Simulation Service]
+    N --> S
+    M --> T[Analytics CLI]
+    N --> U[Portfolio CLI]
+    S --> V[Simulation CLI]
+    N -.-> W[Backtesting - Planned]
+    M -.-> X[Machine Learning - Planned]
+    M -.-> O[REST API - Planned]
+    N -.-> O
+    S -.-> O
+    W -.-> O
+    X -.-> O
+    O -.-> P[Web Dashboard - Planned]
 ```
 
 ## 3. Implemented Components
@@ -468,9 +480,9 @@ trading dates represented in the local historical dataset.
 Verification establishes local transfer integrity rather than
 independent accuracy of external market data.
 
-## 10. Planned Quantitative Analytics Layer
+## 10. Quantitative Analytics and Research Layers
 
-The quantitative analytics engine will provide:
+The implemented financial research layers provide:
 
 - Simple and logarithmic returns
 - Cumulative returns
@@ -481,12 +493,11 @@ The quantitative analytics engine will provide:
 - Expected Shortfall
 - Correlation and covariance analysis
 - Portfolio optimization
-- Monte Carlo simulations
-- Historical strategy backtesting
-- Machine learning volatility forecasting
+- Monte Carlo simulations and hypothetical scenario analysis
 
-Financial assumptions and calculation conventions will be
-documented and tested separately.
+Historical strategy backtesting and machine learning volatility
+forecasting remain planned. Financial assumptions and calculation
+conventions are documented and tested in the implemented layers.
 
 ## 11. Planned Application Layer
 
@@ -542,18 +553,22 @@ Integration tests cover:
 - Transaction rollback
 - Batch failure rollback
 - Full loader transaction atomicity
+- Historical analytics and portfolio optimization
+- Monte Carlo models, holding strategies, and scenario transformations
+- Seed replay and database record preservation
 
 ### 12.3 Testing Results
 
-Local development results, December 5, 2026:
+Latest local development results, December 9, 2026:
 
 | Metric | Result |
 |---|---:|
-| Unit tests | 144 passed |
-| Integration tests | 32 passed |
-| Total tests | 176 passed |
-| Combined test execution | 14.22 seconds |
-| Measured code coverage | 99.61% |
+| Unit tests | 2,069 passed |
+| Integration tests | 98 passed |
+| Total tests | 2,167 passed |
+| Simulation-specific tests | 916 passed |
+| Combined test execution | 67.90 seconds |
+| Measured code coverage | 96.60% |
 | Minimum required coverage | 90% |
 
 The development database was independently verified after
@@ -598,7 +613,10 @@ inside the CI environment.
 - The current schema stores one observation per asset and date.
 - Historical revisions do not retain a complete revision history.
 - Financial prices use double-precision floating-point storage.
-- The quantitative analytics engine is not yet implemented.
+- Backtesting and machine learning forecasting are not yet implemented.
+- Simulation models assume stationary calibration parameters and independent return vectors across periods.
+- Simulation excludes transaction costs, taxes, and currency conversion.
+- Public API concurrency and serialization controls remain planned.
 - Portfolio and analytics schemas are currently reserved.
 - REST API and frontend functionality are not yet implemented.
 - Public deployment data licensing remains unresolved.
@@ -634,7 +652,7 @@ December 5, 2026:
 
 ### Day 3 - Quantitative Financial Analytics
 
-Planned:
+December 6, 2026 (completed):
 
 - Financial return calculations
 - Risk and volatility metrics
@@ -642,8 +660,30 @@ Planned:
 - Risk-adjusted performance measurements
 - Covariance and correlation analysis
 - Statistical validation and automated testing
+- 685 unit tests and 50 integration tests passed
+- 99.04% combined code coverage
 
-## Quantitative Analytics Layer
+### Day 4 - Portfolio Intelligence
+
+December 7, 2026 (completed):
+
+- Constrained portfolio optimization, efficient frontier, and risk contributions
+- 1,183 unit tests and 68 integration tests passed
+- 97.47% combined code coverage
+
+### Day 5 - Monte Carlo Simulation
+
+December 9, 2026 (local verification completed):
+
+- Correlated GBM and joint historical bootstrap
+- Portfolio wealth simulation, probabilistic risk, and hypothetical scenarios
+- Unified simulation service and CLI
+- 886 new unit tests and 30 new PostgreSQL integration tests
+- 2,167 total passing tests and 96.60% combined code coverage
+- No new database migrations or discrepancies in the historical market data
+- GitHub CI and feature-branch merge pending at this checkpoint
+
+## 16. Quantitative Analytics Layer
 
 The quantitative analytics layer consumes historical market
 data and produces financial statistics, time series, and
@@ -675,7 +715,7 @@ flowchart TD
 
     M --> N[Structured Analytics Result]
     N --> O[Command-Line Interface]
-    N -.-> P[Future Portfolio Optimization]
+    N --> P[Portfolio Intelligence]
     N -.-> Q[Future FastAPI Layer]
     Q -.-> R[Future React Dashboard]
 ```
@@ -703,14 +743,15 @@ development phase.
 
 ### Future Extensions
 
-The next development phase introduces portfolio construction,
-investment constraints, expected return estimation, numerical
-optimization, and efficient frontier generation.
+Portfolio construction, allocation constraints, expected return estimation,
+numerical optimization, and efficient frontier generation have been
+implemented. The next planned research extension is historical strategy
+backtesting, followed by machine learning volatility forecasting.
 
 See [Analytics Methodology](analytics.md) for detailed
 financial definitions and current limitations.
 
-## Portfolio Intelligence Layer
+## 17. Portfolio Intelligence Layer
 
 The portfolio intelligence layer extends the quantitative financial
 analytics engine with portfolio construction, constrained optimization,
@@ -736,7 +777,7 @@ flowchart TD
     L --> M
     J --> M
     M --> N[Portfolio CLI]
-    M -.-> O[Future Monte Carlo Simulation]
+    M --> O[Monte Carlo Simulation]
     M -.-> P[Future Backtesting Engine]
     M -.-> Q[Future FastAPI Backend]
     Q -.-> R[Future React Dashboard]
@@ -800,7 +841,7 @@ reducing unnecessary computational work.
 The portfolio development phase introduced 498 unit tests and
 18 PostgreSQL integration tests.
 
-At this checkpoint, QuantScope contains 1251 passing automated tests
+At the completed Day 4 checkpoint, QuantScope contained 1,251 passing automated tests
 with 97.47% combined code coverage.
 
 Historical market database integrity was independently verified
@@ -808,9 +849,8 @@ following integration testing.
 
 ### Future Extensions
 
-The portfolio layer will provide foundational functionality for:
-
-- Monte Carlo portfolio simulation.
+The portfolio layer already supports Monte Carlo portfolio simulation.
+It will also provide foundational functionality for:
 - Historical strategy backtesting.
 - Chronological portfolio reoptimization.
 - Transaction cost modeling.
@@ -821,3 +861,116 @@ The portfolio layer will provide foundational functionality for:
 See [Portfolio Construction and Optimization](portfolio.md)
 for detailed mathematical methodology, usage examples, benchmarks,
 verification procedures, and implementation limitations.
+
+## 18. Monte Carlo Simulation Architecture
+
+The simulation subsystem builds upon the existing financial analytics,
+portfolio optimization, and PostgreSQL market data services.
+
+It introduces no new database tables and performs simulation
+calculations entirely in memory.
+
+```mermaid
+flowchart TD
+    A[PostgreSQL Market Data] --> B[Historical Price Matrix]
+    C[External Price DataFrame] --> D[Input Validation]
+    B --> D
+
+    D --> E[Portfolio Allocation]
+    D --> F[Model Calibration]
+
+    E --> G[Equal or Custom Weights]
+    E --> H[Constrained Optimization]
+
+    F --> I[Multivariate GBM]
+    F --> J[Historical Bootstrap]
+
+    I --> K[Scenario Transformation]
+    J --> K
+
+    K --> L[Batched Return Generation]
+
+    G --> M[Portfolio Wealth Engine]
+    H --> M
+    L --> M
+
+    M --> N[Constant Weight]
+    M --> O[Buy and Hold]
+
+    N --> P[Portfolio Wealth Paths]
+    O --> P
+
+    P --> Q[Distributional Statistics]
+    P --> R[Financial Risk Analytics]
+
+    Q --> S[Simulation Result]
+    R --> S
+
+    S --> T[Command Line Interface]
+    S -.-> U[Planned FastAPI Backend]
+    U -.-> V[Planned React Dashboard]
+```
+
+### Data Flow
+
+1. Retrieve aligned historical market prices from PostgreSQL or
+   accept an externally supplied price DataFrame.
+2. Validate prices, asset identifiers, simulation configuration,
+   and computational workload.
+3. Resolve equal, custom, or optimized portfolio weights.
+4. Calibrate the selected stochastic or empirical return model.
+5. Apply optional hypothetical market scenario transformations.
+6. Generate correlated asset return batches using a dedicated
+   NumPy random generator.
+7. Compound portfolio wealth according to the selected holding strategy.
+8. Aggregate terminal distributions, percentile bands, probabilities,
+   and path-dependent financial risk.
+9. Return a structured simulation result.
+
+### Architectural Decisions
+
+- Historical data retrieval and simulation calculations are separated.
+- Both return models share a common gross-return batch representation.
+- Portfolio compounding is independent of the selected return model.
+- Statistical analysis is independent of model generation.
+- Simulation configuration is separated from portfolio optimization
+  configuration.
+- Asset ordering is preserved throughout the analytical pipeline.
+- Random generator state is explicitly managed.
+- Simulation workloads are bounded through configurable resource limits.
+- Numerical failures are surfaced through domain-specific exceptions.
+- Generated wealth paths are retained in memory rather than persisted
+  to the market database.
+
+### Database Boundaries
+
+The simulation service consumes the existing market data schema.
+
+No new Alembic revisions are required.
+
+PostgreSQL integration tests use an isolated disposable test database
+with synthetic market observations. The development database is
+independently reconciled against the original historical Parquet data.
+
+### Future API Integration
+
+The unified simulation service provides a reusable entry point for
+the planned FastAPI backend.
+
+The API layer will be responsible for:
+
+- Request and response schema validation.
+- JSON-compatible serialization of NumPy and pandas results.
+- Handling undefined financial statistics.
+- Limiting the amount of simulation data returned to clients.
+- Aggregate concurrency and computational resource controls.
+- Appropriate error classification and HTTP status codes.
+- Request cancellation, execution limits, and observability.
+- Data licensing and deployment restrictions.
+
+The frontend will consume portfolio summaries, wealth percentile
+bands, risk metrics, and selected simulation outputs rather than
+requiring transmission of every simulated wealth path.
+
+See [Monte Carlo simulation documentation](simulation.md)
+for additional mathematical and operational details.
