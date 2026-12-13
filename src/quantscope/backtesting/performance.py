@@ -5,9 +5,9 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from quantscope.backtesting.benchmark import _validate_execution_result
 from quantscope.backtesting.exceptions import BacktestCalculationError
 from quantscope.backtesting.execution import HistoricalExecutionResult
+from quantscope.backtesting.execution_validation import validate_execution_result
 
 RATIO_TOLERANCE = 1e-12
 
@@ -269,7 +269,7 @@ def analyze_backtest_performance(
 
     Annualization is observation-based rather than calendar-day based.
     """
-    execution = _validate_execution_result(execution)
+    execution = validate_execution_result(execution)
 
     config = execution.config
 

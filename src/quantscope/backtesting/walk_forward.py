@@ -6,12 +6,12 @@ from math import fsum
 import numpy as np
 import pandas as pd
 
-from quantscope.backtesting.benchmark import _validate_execution_result
 from quantscope.backtesting.exceptions import (
     BacktestCalculationError,
     BacktestValidationError,
 )
 from quantscope.backtesting.execution import HistoricalExecutionResult
+from quantscope.backtesting.execution_validation import validate_execution_result
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,7 +209,7 @@ def analyze_walk_forward(
     Shared boundary dates do not duplicate market return intervals.
     No strategy parameters are fitted using evaluation-period returns.
     """
-    execution = _validate_execution_result(execution)
+    execution = validate_execution_result(execution)
 
     allocations = execution.allocations
 
