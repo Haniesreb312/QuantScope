@@ -493,3 +493,83 @@ def test_openapi_schema(client):
 
     for status_code in ["200", "404", "422", "503", "500"]:
         assert status_code in operation["responses"]
+
+
+def test_full_range_string_seed(client):
+    seed = str(2**64 - 1)
+
+    response = client.post(
+        URL,
+        json={
+            **BASE_REQUEST,
+            "seed": seed,
+        },
+    )
+
+    assert response.status_code == 200, response.text
+
+    payload = response.json()
+
+    assert payload["effective_seed"] == seed
+    assert payload["requested_seed"] == seed
+
+
+def test_generated_seed_round_trip(client):
+    original = client.post(
+        URL,
+        json={
+            **BASE_REQUEST,
+            "seed": None,
+        },
+    )
+
+    assert original.status_code == 200, original.text
+
+    original_payload = original.json()
+
+    repeated = client.post(
+        URL,
+        json={
+            **BASE_REQUEST,
+            "seed": original_payload["effective_seed"],
+        },
+    )
+
+    assert repeated.status_code == 200, repeated.text
+
+    repeated_payload = repeated.json()
+
+    original_payload.pop("requested_seed")
+    repeated_payload.pop("requested_seed")
+
+    assert repeated_payload == original_payload
+
+
+@pytest.mark.parametrize(
+    "seed",
+    [
+        "",
+        "-1",
+        "+42",
+        "42.5",
+        " 42",
+        "abc",
+        "４２",
+        str(2**64),
+        "0" * 21,
+        True,
+        42.5,
+    ],
+)
+def test_invalid_string_seeds(client, market_service, seed):
+    response = client.post(
+        URL,
+        json={
+            **BASE_REQUEST,
+            "seed": seed,
+        },
+    )
+
+    assert response.status_code == 422
+
+    market_service.assert_not_called()

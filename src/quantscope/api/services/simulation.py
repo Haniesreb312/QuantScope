@@ -192,7 +192,7 @@ def execute_simulation(
         initial_capital=request.initial_capital,
         confidence_level=request.confidence_level,
         target_return=request.target_return,
-        seed=request.seed,
+        seed=int(request.seed) if request.seed is not None else None,
         batch_size=request.batch_size,
         price_field=request.price_field,
     )
@@ -272,7 +272,7 @@ def execute_simulation(
         target_return=config.target_return,
         confidence_level=config.confidence_level,
         effective_seed=str(result.effective_seed),
-        requested_seed=config.seed,
+        requested_seed=request.seed,
         effective_batch_size=result.effective_batch_size,
         batch_count=result.batch_count,
         wealth_memory_bytes=result.wealth_memory_bytes,

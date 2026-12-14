@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
+from starlette.middleware.gzip import GZipMiddleware
 
 from quantscope.api.config import get_api_settings
 from quantscope.api.errors import register_exception_handlers
@@ -22,6 +23,7 @@ async def lifespan(
     application: FastAPI,
 ) -> AsyncIterator[None]:
     """Manage application startup and shutdown resources."""
+
     logger.info("QuantScope API starting")
 
     try:
@@ -35,6 +37,7 @@ async def lifespan(
 
 def create_app() -> FastAPI:
     """Construct a configured QuantScope HTTP application."""
+
     settings = get_api_settings()
 
     application = FastAPI(
@@ -46,6 +49,12 @@ def create_app() -> FastAPI:
         docs_url="/docs" if settings.docs_enabled else None,
         redoc_url="/redoc" if settings.docs_enabled else None,
         openapi_url=("/openapi.json" if settings.docs_enabled else None),
+    )
+
+    application.add_middleware(
+        GZipMiddleware,
+        minimum_size=1000,
+        compresslevel=5,
     )
 
     application.add_middleware(

@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, StrictInt, StrictStr, field_validator
 
 from quantscope.api.schemas.analytics import FinancialMatrix
 from quantscope.api.schemas.common import APIModel
@@ -143,12 +143,32 @@ class SimulationRequest(APIModel):
         le=100.0,
     )
 
-    seed: int | None = Field(
-        default=42,
-        strict=True,
-        ge=0,
-        le=2**53 - 1,
-    )
+    seed: StrictInt | StrictStr | None = 42
+
+    @field_validator("seed")
+    @classmethod
+    def validate_seed(cls, value):
+        if value is None:
+            return None
+
+        if type(value) is int:
+            if not 0 <= value <= 2**53 - 1:
+                raise ValueError("Large random seeds must be supplied as decimal strings.")
+
+            return value
+
+        if isinstance(value, str):
+            if (
+                not 1 <= len(value) <= 20
+                or not value.isascii()
+                or not value.isdecimal()
+                or int(value) > 2**64 - 1
+            ):
+                raise ValueError("Invalid unsigned 64-bit random seed.")
+
+            return str(int(value))
+
+        raise ValueError("Invalid random seed.")
 
     batch_size: int = Field(
         default=1000,
@@ -281,7 +301,7 @@ class SimulationResponse(APIModel):
     confidence_level: float
 
     effective_seed: str
-    requested_seed: int | None
+    requested_seed: int | str | None
     effective_batch_size: int
     batch_count: int
 
