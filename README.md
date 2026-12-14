@@ -2204,3 +2204,41 @@ Master's Student in Data Science - TU Wien
 ---
 
 Developed as an independent quantitative finance and data science engineering project.
+
+
+## Historical Portfolio Backtesting
+
+QuantScope includes a chronological backtesting engine for evaluating
+historical investment strategies with configurable transaction costs,
+rebalancing schedules, and portfolio optimization.
+
+### Backtesting capabilities
+
+- Equal-weight and custom-weight portfolios
+- Minimum-variance, maximum-Sharpe, and target-return optimization
+- Rolling and expanding historical estimation windows
+- Delayed execution and chronological allocation planning
+- Transaction costs, turnover, and historical portfolio wealth
+- Benchmark-relative performance and market exposure
+- Sharpe, Sortino, Calmar, drawdown, VaR, and Expected Shortfall
+- Walk-forward allocation evaluation
+- Command-line reports and JSON summaries
+
+### Run a historical backtest
+
+    python scripts/run_backtest.py --symbols AAPL MSFT SPY --method minimum_variance --window expanding --max-weight 0.60 --benchmark SPY
+
+### Verified testing baseline
+
+As of December 14, 2026:
+
+- 3,175 passing unit tests
+- 114 passing PostgreSQL integration tests
+- 3,289 total passing automated tests
+- 95.37% overall code coverage
+- 18,870 independently verified historical market observations
+
+See [Historical Backtesting Documentation](docs/backtesting.md)
+for architecture, methodology, configuration, usage, and limitations.
+
+Historical research results are not predictions of future performance.
