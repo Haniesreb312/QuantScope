@@ -4,7 +4,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
+from quantscope.api.concurrency import CalculationLimiter
 from quantscope.api.config import APISettings, get_api_settings
+from quantscope.api.dependencies import get_calculation_limiter
 from quantscope.api.schemas.common import ErrorResponse
 from quantscope.api.schemas.importance import (
     ImportanceRequest,
@@ -28,6 +30,7 @@ router = APIRouter(
     responses={
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
+        429: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
         500: {"model": ErrorResponse},
     },
@@ -45,10 +48,14 @@ def forecast(
         APISettings,
         Depends(get_api_settings),
     ],
+    limiter: Annotated[
+        CalculationLimiter,
+        Depends(get_calculation_limiter),
+    ],
 ) -> ForecastResponse:
     """Generate an annualized historical-origin volatility forecast."""
 
-    return execute_forecast(request, settings)
+    return limiter.run(execute_forecast, request, settings)
 
 
 @router.post(
@@ -62,10 +69,14 @@ def research(
         APISettings,
         Depends(get_api_settings),
     ],
+    limiter: Annotated[
+        CalculationLimiter,
+        Depends(get_calculation_limiter),
+    ],
 ) -> ResearchResponse:
     """Select forecasting strategies and evaluate reserved-period results."""
 
-    return execute_research(request, settings)
+    return limiter.run(execute_research, request, settings)
 
 
 @router.post(
@@ -79,7 +90,11 @@ def importance(
         APISettings,
         Depends(get_api_settings),
     ],
+    limiter: Annotated[
+        CalculationLimiter,
+        Depends(get_calculation_limiter),
+    ],
 ) -> ImportanceResponse:
     """Calculate native and validation-period permutation importance."""
 
-    return execute_importance(request, settings)
+    return limiter.run(execute_importance, request, settings)

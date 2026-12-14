@@ -8,8 +8,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.gzip import GZipMiddleware
 
+from quantscope.api.concurrency import CalculationLimiter
 from quantscope.api.config import get_api_settings
-from quantscope.api.errors import register_exception_handlers
+from quantscope.api.errors import (
+    register_exception_handlers,
+    register_market_database_handler,
+)
 from quantscope.api.routes.health import router as health_router
 from quantscope.api.v1.router import router as api_v1_router
 from quantscope.core.logging import get_logger
@@ -51,6 +55,10 @@ def create_app() -> FastAPI:
         openapi_url=("/openapi.json" if settings.docs_enabled else None),
     )
 
+    application.state.calculation_limiter = CalculationLimiter(
+        settings.max_concurrent_calculations,
+    )
+
     application.add_middleware(
         GZipMiddleware,
         minimum_size=1000,
@@ -69,6 +77,7 @@ def create_app() -> FastAPI:
     )
 
     register_exception_handlers(application)
+    register_market_database_handler(application)
 
     application.include_router(health_router)
     application.include_router(api_v1_router)

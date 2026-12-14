@@ -3,15 +3,27 @@
 import re
 from datetime import date
 
+from fastapi import Request
+
 from quantscope.analytics.market_data import normalize_symbols
+from quantscope.api.concurrency import CalculationLimiter
 from quantscope.api.config import APISettings
 from quantscope.api.errors import APIError
 
 SYMBOL_PATTERN = re.compile(r"^[A-Z0-9][A-Z0-9.^=\-]{0,19}$")
 
 
+def get_calculation_limiter(
+    request: Request,
+) -> CalculationLimiter:
+    """Retrieve the application-scoped calculation limiter."""
+
+    return request.app.state.calculation_limiter
+
+
 def validate_symbol(symbol: str) -> str:
     """Normalize and validate a financial asset symbol."""
+
     if not isinstance(symbol, str):
         raise APIError(
             422,
@@ -36,6 +48,7 @@ def validate_market_symbols(
     settings: APISettings,
 ) -> list[str]:
     """Validate asset symbols and enforce request limits."""
+
     if not symbols:
         raise APIError(
             422,
@@ -61,6 +74,7 @@ def validate_history_range(
     settings: APISettings,
 ) -> None:
     """Validate inclusive-start, exclusive-end date boundaries."""
+
     if type(start) is not date or type(end) is not date:
         raise APIError(
             422,
@@ -90,6 +104,7 @@ def validate_market_request(
     settings: APISettings,
 ) -> list[str]:
     """Validate a complete historical financial request."""
+
     normalized = validate_market_symbols(
         symbols,
         settings,

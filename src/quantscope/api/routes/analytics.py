@@ -4,10 +4,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
+from quantscope.api.concurrency import CalculationLimiter
 from quantscope.api.config import (
     APISettings,
     get_api_settings,
 )
+from quantscope.api.dependencies import get_calculation_limiter
 from quantscope.api.schemas.analytics import (
     AnalyticsRequest,
     AnalyticsResponse,
@@ -21,6 +23,7 @@ router = APIRouter(
     responses={
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
+        429: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
         500: {"model": ErrorResponse},
     },
@@ -38,13 +41,14 @@ def get_analytics(
         APISettings,
         Depends(get_api_settings),
     ],
+    limiter: Annotated[
+        CalculationLimiter,
+        Depends(get_calculation_limiter),
+    ],
 ) -> AnalyticsResponse:
     """Calculate historical performance, risk and dependence metrics.
 
     Returns financial summary statistics and chart-ready matrices
     using historical market observations.
     """
-    return execute_analytics(
-        request,
-        settings,
-    )
+    return limiter.run(execute_analytics, request, settings)

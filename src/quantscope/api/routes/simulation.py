@@ -4,7 +4,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
+from quantscope.api.concurrency import CalculationLimiter
 from quantscope.api.config import APISettings, get_api_settings
+from quantscope.api.dependencies import get_calculation_limiter
 from quantscope.api.schemas.common import ErrorResponse
 from quantscope.api.schemas.simulation import (
     SimulationRequest,
@@ -18,6 +20,7 @@ router = APIRouter(
     responses={
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
+        429: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
         500: {"model": ErrorResponse},
     },
@@ -35,10 +38,11 @@ def run_simulation(
         APISettings,
         Depends(get_api_settings),
     ],
+    limiter: Annotated[
+        CalculationLimiter,
+        Depends(get_calculation_limiter),
+    ],
 ) -> SimulationResponse:
     """Simulate hypothetical wealth distributions and financial risk."""
 
-    return execute_simulation(
-        request,
-        settings,
-    )
+    return limiter.run(execute_simulation, request, settings)

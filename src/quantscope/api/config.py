@@ -60,6 +60,12 @@ class APISettings(BaseSettings):
         le=2520,
     )
 
+    max_concurrent_calculations: int = Field(
+        default=1,
+        ge=1,
+        le=8,
+    )
+
     @field_validator("cors_origins")
     @classmethod
     def validate_cors_origins(

@@ -19,3 +19,7 @@ class InsufficientDataError(AnalyticsError):
 
 class AnalyticsCalculationError(AnalyticsError):
     """Raised when a financial calculation cannot be completed."""
+
+
+class MarketDataDatabaseError(AnalyticsError):
+    """Raised when historical market data retrieval fails at the database layer."""

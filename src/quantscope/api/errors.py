@@ -11,6 +11,7 @@ from quantscope.analytics.exceptions import (
     AnalyticsError,
     AnalyticsValidationError,
     InsufficientDataError,
+    MarketDataDatabaseError,
     MarketDataNotFoundError,
 )
 from quantscope.api.schemas.common import (
@@ -292,4 +293,14 @@ def register_exception_handlers(
     application.add_exception_handler(
         Exception,
         unexpected_error_handler,
+    )
+
+
+def register_market_database_handler(application):
+    """Register specialized historical database failures."""
+    handler = application.exception_handlers[SQLAlchemyError]
+
+    application.add_exception_handler(
+        MarketDataDatabaseError,
+        handler,
     )
