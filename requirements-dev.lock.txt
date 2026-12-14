@@ -15,6 +15,7 @@ certifi==2026.11.20
 cffi==2.1.1
 cfgv==3.5.0
 charset-normalizer==3.5.3
+cloudpickle==3.1.3
 colorama==0.4.6
 comm==0.2.3
 coverage==7.18.0
@@ -40,6 +41,7 @@ ipython_pygments_lexers==1.2.0
 isoduration==20.11.0
 jedi==0.20.1
 Jinja2==3.1.6
+joblib==1.6.0
 json5==0.17.3
 jsonpointer==3.12
 jsonschema-specifications==2025.9.1
@@ -111,6 +113,7 @@ rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
 ruff==0.17.6
+scikit-learn==1.10.0
 scipy==1.18.1
 Send2Trash==2.2.0
 six==1.17.0
@@ -120,6 +123,7 @@ stack-data==0.6.3
 statsmodels==0.15.0
 tenacity==9.2.1
 terminado==0.18.1
+threadpoolctl==3.8.0
 tinycss2==1.5.1
 tornado==6.6.2
 traitlets==5.16.1
