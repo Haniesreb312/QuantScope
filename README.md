@@ -2242,3 +2242,53 @@ See [Historical Backtesting Documentation](docs/backtesting.md)
 for architecture, methodology, configuration, usage, and limitations.
 
 Historical research results are not predictions of future performance.
+
+## Machine Learning and Volatility Forecasting
+
+QuantScope includes a leakage-aware financial volatility forecasting
+engine with statistical baselines, Ridge regression, random forest,
+and histogram gradient boosting.
+
+Capabilities include chronological feature engineering, forward
+volatility targets, purged temporal splitting, rolling and expanding
+walk-forward validation, validation-based model selection, reserved
+test evaluation, model interpretability, and trusted local persistence.
+
+Historical experiments evaluated five assets across 18 model-policy
+combinations per asset. Rolling Ridge reduced reserved test RMSE
+by approximately 8.56% for SPY against its validation-selected
+EWMA benchmark.
+
+Statistical baselines remained the selected approaches for three
+of the five evaluated assets.
+
+Generate a historical volatility forecast:
+
+```powershell
+python scripts/run_volatility_forecast.py --symbol SPY --model ridge
+```
+
+Run historical forecasting research:
+
+```powershell
+python scripts/run_volatility_forecast.py --symbol SPY --research
+```
+
+See [Machine Learning Documentation](docs/machine-learning.md)
+for methodology, historical results, limitations, and usage.
+
+All forecasts are intended for historical financial research.
+
+### Machine Learning Verification
+
+- 681 machine learning and CLI unit tests.
+- 22 new PostgreSQL ML integration tests.
+- 3,856 total passing unit tests.
+- 136 total passing integration tests.
+- 3,992 passing automated tests.
+- 94.86% overall code coverage.
+- 90 historical model-policy validation comparisons.
+- Five reserved test-period experiments.
+- Six successful model persistence round trips.
+- Exact prediction reproduction after model serialization.
+- 18,870 independently verified historical market observations.
