@@ -6,13 +6,13 @@ from time import perf_counter
 
 import numpy as np
 import pandas as pd
-from quantscope.backtesting.walk_forward import analyze_walk_forward
 
 from quantscope.analytics.market_data import get_price_matrix
 from quantscope.backtesting.allocation import build_allocation_plan
 from quantscope.backtesting.config import BacktestConfig
 from quantscope.backtesting.execution import execute_historical_portfolio
 from quantscope.backtesting.performance import analyze_backtest_performance
+from quantscope.backtesting.walk_forward import analyze_walk_forward
 from quantscope.database.connection import dispose_engine
 from quantscope.portfolio.constraints import PortfolioConstraints
 

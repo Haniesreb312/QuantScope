@@ -5,12 +5,6 @@ from dataclasses import FrozenInstanceError, replace
 import numpy as np
 import pandas as pd
 import pytest
-from quantscope.backtesting.walk_forward import (
-    WalkForwardFold,
-    WalkForwardResult,
-    _calculate_fold_return,
-    analyze_walk_forward,
-)
 
 from quantscope.backtesting.allocation import build_allocation_plan
 from quantscope.backtesting.config import BacktestConfig
@@ -19,6 +13,12 @@ from quantscope.backtesting.exceptions import (
     BacktestValidationError,
 )
 from quantscope.backtesting.execution import execute_historical_portfolio
+from quantscope.backtesting.walk_forward import (
+    WalkForwardFold,
+    WalkForwardResult,
+    _calculate_fold_return,
+    analyze_walk_forward,
+)
 
 
 @pytest.fixture
