@@ -1,0 +1,4876 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QuantScope API",
+    "description": "Quantitative financial analytics, portfolio intelligence, simulation, backtesting and volatility forecasting.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Application liveness",
+        "description": "Return application status without requiring PostgreSQL.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Database readiness",
+        "description": "Check whether PostgreSQL accepts application queries.",
+        "operationId": "readiness_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "summary": "List available financial assets",
+        "description": "Return available assets and their historical data coverage.",
+        "operationId": "get_assets_api_v1_assets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetListResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{symbol}": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "summary": "Retrieve financial asset metadata",
+        "description": "Return metadata for a single financial instrument.",
+        "operationId": "get_asset_api_v1_assets__symbol__get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Symbol"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/v1/market/prices": {
+      "get": {
+        "tags": [
+          "Market Data"
+        ],
+        "summary": "Retrieve historical financial prices",
+        "description": "Retrieve historical OHLCV observations.",
+        "operationId": "get_prices_api_v1_market_prices_get",
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Requested asset symbols.",
+              "title": "Symbols"
+            },
+            "description": "Requested asset symbols."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Inclusive historical start date.",
+              "title": "Start"
+            },
+            "description": "Inclusive historical start date."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Exclusive historical end date.",
+              "title": "End"
+            },
+            "description": "Exclusive historical end date."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalPricesResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics": {
+      "post": {
+        "tags": [
+          "Financial Analytics"
+        ],
+        "summary": "Calculate historical financial analytics",
+        "description": "Calculate historical performance, risk and dependence metrics.\n\nReturns financial summary statistics and chart-ready matrices\nusing historical market observations.",
+        "operationId": "get_analytics_api_v1_analytics_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/optimize": {
+      "post": {
+        "tags": [
+          "Portfolio Optimization"
+        ],
+        "summary": "Construct and optimize a historical portfolio",
+        "description": "Analyze allocations, estimated returns, risk and efficient frontiers.",
+        "operationId": "optimize_portfolio_api_v1_portfolio_optimize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulation": {
+      "post": {
+        "tags": [
+          "Monte Carlo Simulation"
+        ],
+        "summary": "Execute a historical Monte Carlo portfolio simulation",
+        "description": "Simulate hypothetical wealth distributions and financial risk.",
+        "operationId": "run_simulation_api_v1_simulation_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtesting": {
+      "post": {
+        "tags": [
+          "Historical Backtesting"
+        ],
+        "summary": "Evaluate a chronological historical portfolio strategy",
+        "description": "Evaluate historical performance, trading costs and benchmarks.",
+        "operationId": "backtest_api_v1_backtesting_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BacktestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/forecast": {
+      "post": {
+        "tags": [
+          "Machine Learning"
+        ],
+        "summary": "Forecast volatility from the latest historical observation",
+        "description": "Generate an annualized historical-origin volatility forecast.",
+        "operationId": "forecast_api_v1_ml_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/research": {
+      "post": {
+        "tags": [
+          "Machine Learning"
+        ],
+        "summary": "Evaluate historical volatility forecasting models",
+        "description": "Select forecasting strategies and evaluate reserved-period results.",
+        "operationId": "research_api_v1_ml_research_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/importance": {
+      "post": {
+        "tags": [
+          "Machine Learning"
+        ],
+        "summary": "Interpret historical volatility forecasting models",
+        "description": "Calculate native and validation-period permutation importance.",
+        "operationId": "importance_api_v1_ml_importance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportanceResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AllocationDecisionResponse": {
+        "properties": {
+          "signal_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Signal Date"
+          },
+          "execution_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Execution Date"
+          },
+          "training_start_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Training Start Date"
+          },
+          "training_end_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Training End Date"
+          },
+          "training_return_count": {
+            "type": "integer",
+            "title": "Training Return Count"
+          },
+          "requested_method": {
+            "type": "string",
+            "title": "Requested Method"
+          },
+          "effective_method": {
+            "type": "string",
+            "title": "Effective Method"
+          },
+          "used_fallback": {
+            "type": "boolean",
+            "title": "Used Fallback"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "signal_date",
+          "execution_date",
+          "training_start_date",
+          "training_end_date",
+          "training_return_count",
+          "requested_method",
+          "effective_method",
+          "used_fallback",
+          "fallback_reason",
+          "weights"
+        ],
+        "title": "AllocationDecisionResponse",
+        "description": "Chronological portfolio allocation decision."
+      },
+      "AnalyticsRequest": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Periods Per Year",
+            "default": 252
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": -1.0,
+            "title": "Annual Risk Free Rate",
+            "default": 0.0
+          },
+          "confidence_level": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Confidence Level",
+            "default": 0.95
+          },
+          "initial_investment": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Investment",
+            "default": 10000.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end"
+        ],
+        "title": "AnalyticsRequest",
+        "description": "Parameters for historical financial analysis."
+      },
+      "AnalyticsResponse": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "first_observation": {
+            "type": "string",
+            "format": "date",
+            "title": "First Observation"
+          },
+          "last_observation": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Observation"
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field"
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "title": "Periods Per Year"
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "title": "Annual Risk Free Rate"
+          },
+          "confidence_level": {
+            "type": "number",
+            "title": "Confidence Level"
+          },
+          "initial_investment": {
+            "type": "number",
+            "title": "Initial Investment"
+          },
+          "asset_count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Asset Count"
+          },
+          "price_observations": {
+            "type": "integer",
+            "minimum": 3.0,
+            "title": "Price Observations"
+          },
+          "return_observations": {
+            "type": "integer",
+            "minimum": 2.0,
+            "title": "Return Observations"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "summary": {
+            "items": {
+              "$ref": "#/components/schemas/AssetAnalyticsResponse"
+            },
+            "type": "array",
+            "title": "Summary"
+          },
+          "prices": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "simple_returns": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "log_returns": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "cumulative_returns": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "wealth_index": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "drawdowns": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "covariance": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "annualized_covariance": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "pearson_correlation": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "spearman_correlation": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end",
+          "first_observation",
+          "last_observation",
+          "price_field",
+          "periods_per_year",
+          "annual_risk_free_rate",
+          "confidence_level",
+          "initial_investment",
+          "asset_count",
+          "price_observations",
+          "return_observations",
+          "summary",
+          "prices",
+          "simple_returns",
+          "log_returns",
+          "cumulative_returns",
+          "wealth_index",
+          "drawdowns",
+          "covariance",
+          "annualized_covariance",
+          "pearson_correlation",
+          "spearman_correlation"
+        ],
+        "title": "AnalyticsResponse",
+        "description": "Complete historical financial analysis response."
+      },
+      "AssetAnalyticsResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "total_return": {
+            "type": "number",
+            "title": "Total Return"
+          },
+          "annualized_return": {
+            "type": "number",
+            "title": "Annualized Return"
+          },
+          "annualized_arithmetic_return": {
+            "type": "number",
+            "title": "Annualized Arithmetic Return"
+          },
+          "daily_volatility": {
+            "type": "number",
+            "title": "Daily Volatility"
+          },
+          "annualized_volatility": {
+            "type": "number",
+            "title": "Annualized Volatility"
+          },
+          "annualized_downside_deviation": {
+            "type": "number",
+            "title": "Annualized Downside Deviation"
+          },
+          "sharpe_ratio": {
+            "type": "number",
+            "title": "Sharpe Ratio"
+          },
+          "sortino_ratio": {
+            "type": "number",
+            "title": "Sortino Ratio"
+          },
+          "max_drawdown": {
+            "type": "number",
+            "title": "Max Drawdown"
+          },
+          "current_drawdown": {
+            "type": "number",
+            "title": "Current Drawdown"
+          },
+          "max_drawdown_duration": {
+            "type": "integer",
+            "title": "Max Drawdown Duration"
+          },
+          "historical_var": {
+            "type": "number",
+            "title": "Historical Var"
+          },
+          "historical_expected_shortfall": {
+            "type": "number",
+            "title": "Historical Expected Shortfall"
+          },
+          "parametric_var": {
+            "type": "number",
+            "title": "Parametric Var"
+          },
+          "parametric_expected_shortfall": {
+            "type": "number",
+            "title": "Parametric Expected Shortfall"
+          },
+          "final_wealth": {
+            "type": "number",
+            "title": "Final Wealth"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "total_return",
+          "annualized_return",
+          "annualized_arithmetic_return",
+          "daily_volatility",
+          "annualized_volatility",
+          "annualized_downside_deviation",
+          "sharpe_ratio",
+          "sortino_ratio",
+          "max_drawdown",
+          "current_drawdown",
+          "max_drawdown_duration",
+          "historical_var",
+          "historical_expected_shortfall",
+          "parametric_var",
+          "parametric_expected_shortfall",
+          "final_wealth"
+        ],
+        "title": "AssetAnalyticsResponse",
+        "description": "Historical performance and risk metrics for one asset."
+      },
+      "AssetListResponse": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/AssetResponse"
+            },
+            "type": "array",
+            "title": "Assets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "count",
+          "assets"
+        ],
+        "title": "AssetListResponse",
+        "description": "Available financial instruments."
+      },
+      "AssetResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "sector": {
+            "type": "string",
+            "title": "Sector"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "observation_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Observation Count"
+          },
+          "first_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Date"
+          },
+          "last_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "asset_type",
+          "sector",
+          "currency",
+          "observation_count",
+          "first_date",
+          "last_date"
+        ],
+        "title": "AssetResponse",
+        "description": "Financial instrument metadata."
+      },
+      "BacktestDetailsResponse": {
+        "properties": {
+          "estimated_optimization_work": {
+            "type": "integer",
+            "title": "Estimated Optimization Work"
+          },
+          "initial_transaction_cost": {
+            "type": "number",
+            "title": "Initial Transaction Cost"
+          },
+          "rebalance_transaction_cost": {
+            "type": "number",
+            "title": "Rebalance Transaction Cost"
+          },
+          "total_traded_notional": {
+            "type": "number",
+            "title": "Total Traded Notional"
+          },
+          "cumulative_gross_turnover": {
+            "type": "number",
+            "title": "Cumulative Gross Turnover"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationDecisionResponse"
+            },
+            "type": "array",
+            "title": "Allocations"
+          },
+          "transactions": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionResponse"
+            },
+            "type": "array",
+            "title": "Transactions"
+          },
+          "target_weights": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "realized_weights": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "holdings": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "walk_forward": {
+            "$ref": "#/components/schemas/WalkForwardResponse"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "estimated_optimization_work",
+          "initial_transaction_cost",
+          "rebalance_transaction_cost",
+          "total_traded_notional",
+          "cumulative_gross_turnover",
+          "allocations",
+          "transactions",
+          "target_weights",
+          "realized_weights",
+          "holdings",
+          "walk_forward"
+        ],
+        "title": "BacktestDetailsResponse",
+        "description": "Detailed execution and allocation histories."
+      },
+      "BacktestRequest": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "equal_weight",
+              "custom_weight",
+              "minimum_variance",
+              "maximum_sharpe",
+              "target_return"
+            ],
+            "title": "Method",
+            "default": "equal_weight"
+          },
+          "initial_capital": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Capital",
+            "default": 100000.0
+          },
+          "window_type": {
+            "type": "string",
+            "enum": [
+              "rolling",
+              "expanding"
+            ],
+            "title": "Window Type",
+            "default": "rolling"
+          },
+          "lookback": {
+            "type": "integer",
+            "maximum": 2520.0,
+            "minimum": 2.0,
+            "title": "Lookback",
+            "default": 252
+          },
+          "min_training_observations": {
+            "type": "integer",
+            "maximum": 2520.0,
+            "minimum": 2.0,
+            "title": "Min Training Observations",
+            "default": 60
+          },
+          "rebalance_frequency": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "quarterly",
+              "yearly",
+              "never"
+            ],
+            "title": "Rebalance Frequency",
+            "default": "monthly"
+          },
+          "transaction_cost_bps": {
+            "type": "number",
+            "exclusiveMaximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Transaction Cost Bps",
+            "default": 10.0
+          },
+          "charge_initial_allocation": {
+            "type": "boolean",
+            "title": "Charge Initial Allocation",
+            "default": true
+          },
+          "execution_delay": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Execution Delay",
+            "default": 1
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Periods Per Year",
+            "default": 252
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": -1.0,
+            "title": "Annual Risk Free Rate",
+            "default": 0.0
+          },
+          "confidence_level": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Confidence Level",
+            "default": 0.95
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/PortfolioConstraintsRequest"
+          },
+          "expected_return_method": {
+            "type": "string",
+            "enum": [
+              "historical_mean",
+              "exponential"
+            ],
+            "title": "Expected Return Method",
+            "default": "historical_mean"
+          },
+          "exponential_span": {
+            "type": "integer",
+            "maximum": 2520.0,
+            "minimum": 2.0,
+            "title": "Exponential Span",
+            "default": 60
+          },
+          "target_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Return"
+          },
+          "custom_weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                "type": "object",
+                "maxProperties": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Weights"
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          },
+          "include_details": {
+            "type": "boolean",
+            "title": "Include Details",
+            "default": false
+          },
+          "benchmark_symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Symbol"
+          },
+          "fallback_policy": {
+            "type": "string",
+            "enum": [
+              "raise",
+              "minimum_variance"
+            ],
+            "title": "Fallback Policy",
+            "default": "raise"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end"
+        ],
+        "title": "BacktestRequest",
+        "description": "Parameters for chronological historical strategy evaluation."
+      },
+      "BacktestResponse": {
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/BacktestRequest"
+          },
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "benchmark_symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Symbol"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/BacktestSummary"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BacktestDetailsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "chronological_evaluation": {
+            "type": "boolean",
+            "title": "Chronological Evaluation",
+            "default": true
+          },
+          "past_performance_not_predictive": {
+            "type": "boolean",
+            "title": "Past Performance Not Predictive",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "configuration",
+          "symbols",
+          "benchmark_symbol",
+          "summary",
+          "performance"
+        ],
+        "title": "BacktestResponse",
+        "description": "Complete historical strategy evaluation response."
+      },
+      "BacktestSummary": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "window_type": {
+            "type": "string",
+            "title": "Window Type"
+          },
+          "rebalance_frequency": {
+            "type": "string",
+            "title": "Rebalance Frequency"
+          },
+          "price_field": {
+            "type": "string",
+            "title": "Price Field"
+          },
+          "assets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "asset_count": {
+            "type": "integer",
+            "title": "Asset Count"
+          },
+          "historical_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical Start"
+          },
+          "historical_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical End"
+          },
+          "historical_observations": {
+            "type": "integer",
+            "title": "Historical Observations"
+          },
+          "evaluation_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Evaluation Start"
+          },
+          "evaluation_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Evaluation End"
+          },
+          "evaluation_returns": {
+            "type": "integer",
+            "title": "Evaluation Returns"
+          },
+          "initial_capital": {
+            "type": "number",
+            "title": "Initial Capital"
+          },
+          "final_wealth": {
+            "type": "number",
+            "title": "Final Wealth"
+          },
+          "total_return": {
+            "type": "number",
+            "title": "Total Return"
+          },
+          "annualized_return": {
+            "type": "number",
+            "title": "Annualized Return"
+          },
+          "annualized_volatility": {
+            "type": "number",
+            "title": "Annualized Volatility"
+          },
+          "sharpe_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe Ratio"
+          },
+          "sortino_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sortino Ratio"
+          },
+          "calmar_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calmar Ratio"
+          },
+          "maximum_drawdown": {
+            "type": "number",
+            "title": "Maximum Drawdown"
+          },
+          "historical_var": {
+            "type": "number",
+            "title": "Historical Var"
+          },
+          "historical_expected_shortfall": {
+            "type": "number",
+            "title": "Historical Expected Shortfall"
+          },
+          "confidence_level": {
+            "type": "number",
+            "title": "Confidence Level"
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "title": "Annual Risk Free Rate"
+          },
+          "win_rate": {
+            "type": "number",
+            "title": "Win Rate"
+          },
+          "total_transaction_cost": {
+            "type": "number",
+            "title": "Total Transaction Cost"
+          },
+          "annualized_rebalance_turnover": {
+            "type": "number",
+            "title": "Annualized Rebalance Turnover"
+          },
+          "allocation_count": {
+            "type": "integer",
+            "title": "Allocation Count"
+          },
+          "rebalance_count": {
+            "type": "integer",
+            "title": "Rebalance Count"
+          },
+          "fallback_policy": {
+            "type": "string",
+            "title": "Fallback Policy"
+          },
+          "fallback_count": {
+            "type": "integer",
+            "title": "Fallback Count"
+          },
+          "walk_forward_fold_count": {
+            "type": "integer",
+            "title": "Walk Forward Fold Count"
+          },
+          "benchmark_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Name"
+          },
+          "benchmark_total_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Total Return"
+          },
+          "benchmark_final_wealth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Final Wealth"
+          },
+          "excess_total_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excess Total Return"
+          },
+          "relative_total_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Total Return"
+          },
+          "tracking_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracking Error"
+          },
+          "information_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Information Ratio"
+          },
+          "beta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta"
+          },
+          "correlation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "window_type",
+          "rebalance_frequency",
+          "price_field",
+          "assets",
+          "asset_count",
+          "historical_start",
+          "historical_end",
+          "historical_observations",
+          "evaluation_start",
+          "evaluation_end",
+          "evaluation_returns",
+          "initial_capital",
+          "final_wealth",
+          "total_return",
+          "annualized_return",
+          "annualized_volatility",
+          "sharpe_ratio",
+          "sortino_ratio",
+          "calmar_ratio",
+          "maximum_drawdown",
+          "historical_var",
+          "historical_expected_shortfall",
+          "confidence_level",
+          "annual_risk_free_rate",
+          "win_rate",
+          "total_transaction_cost",
+          "annualized_rebalance_turnover",
+          "allocation_count",
+          "rebalance_count",
+          "fallback_policy",
+          "fallback_count",
+          "walk_forward_fold_count"
+        ],
+        "title": "BacktestSummary",
+        "description": "Historical performance and strategy execution statistics."
+      },
+      "CustomScenarioRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "default": "custom"
+          },
+          "annual_log_drift_adjustment": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": -2.0,
+            "title": "Annual Log Drift Adjustment",
+            "default": 0.0
+          },
+          "volatility_multiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Volatility Multiplier",
+            "default": 1.0
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Description",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CustomScenarioRequest",
+        "description": "User-defined hypothetical stress assumptions."
+      },
+      "DailyPriceResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "open": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Open"
+          },
+          "high": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "High"
+          },
+          "low": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Low"
+          },
+          "close": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Close"
+          },
+          "adjusted_close": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Adjusted Close"
+          },
+          "volume": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Volume"
+          },
+          "dividends": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Dividends"
+          },
+          "stock_splits": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Stock Splits"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adjusted_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "currency",
+          "source"
+        ],
+        "title": "DailyPriceResponse",
+        "description": "Validated daily financial observation."
+      },
+      "EfficientFrontierResponse": {
+        "properties": {
+          "point_count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Point Count"
+          },
+          "requested_points": {
+            "type": "integer",
+            "minimum": 2.0,
+            "title": "Requested Points"
+          },
+          "efficient_only": {
+            "type": "boolean",
+            "title": "Efficient Only"
+          },
+          "minimum_feasible_return": {
+            "type": "number",
+            "title": "Minimum Feasible Return"
+          },
+          "maximum_feasible_return": {
+            "type": "number",
+            "title": "Maximum Feasible Return"
+          },
+          "points": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "minimum_variance": {
+            "$ref": "#/components/schemas/PortfolioOptimizationResponse"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "point_count",
+          "requested_points",
+          "efficient_only",
+          "minimum_feasible_return",
+          "maximum_feasible_return",
+          "points",
+          "weights",
+          "minimum_variance"
+        ],
+        "title": "EfficientFrontierResponse",
+        "description": "Chart-ready efficient frontier results."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "location": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "location",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "description": "Individual request validation issue."
+      },
+      "ErrorInfo": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorInfo",
+        "description": "Machine-readable API error."
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorInfo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "description": "Standard HTTP error response envelope."
+      },
+      "FinancialMatrix": {
+        "properties": {
+          "index": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Index"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "values": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Values"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "columns",
+          "values"
+        ],
+        "title": "FinancialMatrix",
+        "description": "Labeled numerical data for tables and charts."
+      },
+      "ForecastRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "historical_volatility",
+              "historical_mean",
+              "ewma",
+              "ridge",
+              "random_forest",
+              "gradient_boosting"
+            ],
+            "title": "Model",
+            "default": "ewma"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "maximum": 252.0,
+            "minimum": 1.0,
+            "title": "Forecast Horizon",
+            "default": 21
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Periods Per Year",
+            "default": 252
+          },
+          "feature_windows": {
+            "items": {
+              "type": "integer",
+              "maximum": 252.0,
+              "minimum": 2.0
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Feature Windows"
+          },
+          "training_window": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5000.0,
+                "minimum": 126.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Window",
+            "default": 504
+          },
+          "ewma_decay": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Ewma Decay",
+            "default": 0.94
+          },
+          "random_seed": {
+            "type": "integer",
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Random Seed",
+            "default": 42
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "start",
+          "end"
+        ],
+        "title": "ForecastRequest",
+        "description": "Parameters for latest historical volatility forecasting."
+      },
+      "ForecastResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "historical_volatility",
+              "historical_mean",
+              "ewma",
+              "ridge",
+              "random_forest",
+              "gradient_boosting"
+            ],
+            "title": "Model"
+          },
+          "is_machine_learning": {
+            "type": "boolean",
+            "title": "Is Machine Learning"
+          },
+          "forecast_origin": {
+            "type": "string",
+            "format": "date",
+            "title": "Forecast Origin"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "title": "Forecast Horizon"
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "title": "Periods Per Year"
+          },
+          "forecast_volatility": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Forecast Volatility"
+          },
+          "forecast_percentage": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Forecast Percentage"
+          },
+          "price_field": {
+            "type": "string",
+            "title": "Price Field"
+          },
+          "historical_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical Start"
+          },
+          "historical_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical End"
+          },
+          "historical_observations": {
+            "type": "integer",
+            "title": "Historical Observations"
+          },
+          "training_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Start"
+          },
+          "training_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training End"
+          },
+          "training_target_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Target End"
+          },
+          "training_samples": {
+            "type": "integer",
+            "title": "Training Samples"
+          },
+          "training_window": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Window"
+          },
+          "baseline_forecasts": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Baseline Forecasts"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "live_forecast": {
+            "type": "boolean",
+            "title": "Live Forecast",
+            "default": false
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/ForecastRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "model",
+          "is_machine_learning",
+          "forecast_origin",
+          "forecast_horizon",
+          "periods_per_year",
+          "forecast_volatility",
+          "forecast_percentage",
+          "price_field",
+          "historical_start",
+          "historical_end",
+          "historical_observations",
+          "training_start",
+          "training_end",
+          "training_target_end",
+          "training_samples",
+          "training_window",
+          "baseline_forecasts",
+          "configuration"
+        ],
+        "title": "ForecastResponse",
+        "description": "Latest historical volatility forecast and training metadata."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "service",
+          "version"
+        ],
+        "title": "HealthResponse",
+        "description": "Application liveness response."
+      },
+      "HistogramBin": {
+        "properties": {
+          "lower": {
+            "type": "number",
+            "title": "Lower"
+          },
+          "upper": {
+            "type": "number",
+            "title": "Upper"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lower",
+          "upper",
+          "count"
+        ],
+        "title": "HistogramBin",
+        "description": "Terminal wealth histogram interval."
+      },
+      "HistoricalPricesResponse": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/DailyPriceResponse"
+            },
+            "type": "array",
+            "title": "Observations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end",
+          "count",
+          "observations"
+        ],
+        "title": "HistoricalPricesResponse",
+        "description": "Historical observations for requested financial assets."
+      },
+      "ImportanceRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "ridge",
+              "random_forest",
+              "gradient_boosting"
+            ],
+            "title": "Model",
+            "default": "ridge"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "enum": [
+              5,
+              21,
+              63
+            ],
+            "title": "Forecast Horizon",
+            "default": 21
+          },
+          "training_window": {
+            "type": "integer",
+            "maximum": 1008.0,
+            "minimum": 126.0,
+            "title": "Training Window",
+            "default": 504
+          },
+          "repeats": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Repeats",
+            "default": 3
+          },
+          "random_seed": {
+            "type": "integer",
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Random Seed",
+            "default": 42
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "start",
+          "end"
+        ],
+        "title": "ImportanceRequest",
+        "description": "Bounded historical model interpretation request."
+      },
+      "ImportanceResponse": {
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/ImportanceRequest"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "feature_count": {
+            "type": "integer",
+            "title": "Feature Count"
+          },
+          "training_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Start"
+          },
+          "training_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training End"
+          },
+          "training_target_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training Target End"
+          },
+          "training_samples": {
+            "type": "integer",
+            "title": "Training Samples"
+          },
+          "validation_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Validation Start"
+          },
+          "validation_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Validation End"
+          },
+          "validation_samples": {
+            "type": "integer",
+            "title": "Validation Samples"
+          },
+          "native_importance_available": {
+            "type": "boolean",
+            "title": "Native Importance Available"
+          },
+          "native_importance": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/NativeImportanceResponse"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Importance"
+          },
+          "permutation_importance": {
+            "items": {
+              "$ref": "#/components/schemas/PermutationImportanceResponse"
+            },
+            "type": "array",
+            "title": "Permutation Importance"
+          },
+          "original_validation_rmse": {
+            "type": "number",
+            "title": "Original Validation Rmse"
+          },
+          "evaluation_partition": {
+            "type": "string",
+            "const": "validation",
+            "title": "Evaluation Partition",
+            "default": "validation"
+          },
+          "training_policy": {
+            "type": "string",
+            "const": "fixed_before_validation",
+            "title": "Training Policy",
+            "default": "fixed_before_validation"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "causal_interpretation": {
+            "type": "boolean",
+            "title": "Causal Interpretation",
+            "default": false
+          },
+          "reserved_test_used": {
+            "type": "boolean",
+            "title": "Reserved Test Used",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "configuration",
+          "symbol",
+          "model",
+          "feature_count",
+          "training_start",
+          "training_end",
+          "training_target_end",
+          "training_samples",
+          "validation_start",
+          "validation_end",
+          "validation_samples",
+          "native_importance_available",
+          "native_importance",
+          "permutation_importance",
+          "original_validation_rmse"
+        ],
+        "title": "ImportanceResponse",
+        "description": "Historical feature interpretation results."
+      },
+      "NativeImportanceResponse": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "absolute_importance": {
+            "type": "number",
+            "title": "Absolute Importance"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "standardized_coefficient",
+              "impurity_importance"
+            ],
+            "title": "Method"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feature",
+          "value",
+          "absolute_importance",
+          "method"
+        ],
+        "title": "NativeImportanceResponse",
+        "description": "Native model-specific feature importance."
+      },
+      "PermutationImportanceResponse": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "importance_mean": {
+            "type": "number",
+            "title": "Importance Mean"
+          },
+          "importance_std": {
+            "type": "number",
+            "title": "Importance Std"
+          },
+          "original_rmse": {
+            "type": "number",
+            "title": "Original Rmse"
+          },
+          "repeats": {
+            "type": "integer",
+            "title": "Repeats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feature",
+          "importance_mean",
+          "importance_std",
+          "original_rmse",
+          "repeats"
+        ],
+        "title": "PermutationImportanceResponse",
+        "description": "Validation-period forecast degradation."
+      },
+      "PortfolioAssetResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "capital_allocation": {
+            "type": "number",
+            "title": "Capital Allocation"
+          },
+          "expected_return": {
+            "type": "number",
+            "title": "Expected Return"
+          },
+          "expected_return_contribution": {
+            "type": "number",
+            "title": "Expected Return Contribution"
+          },
+          "asset_volatility": {
+            "type": "number",
+            "title": "Asset Volatility"
+          },
+          "variance_contribution": {
+            "type": "number",
+            "title": "Variance Contribution"
+          },
+          "component_risk_contribution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Component Risk Contribution"
+          },
+          "percentage_risk_contribution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentage Risk Contribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "weight",
+          "capital_allocation",
+          "expected_return",
+          "expected_return_contribution",
+          "asset_volatility",
+          "variance_contribution",
+          "component_risk_contribution",
+          "percentage_risk_contribution"
+        ],
+        "title": "PortfolioAssetResponse",
+        "description": "Allocation and risk contribution for an individual asset."
+      },
+      "PortfolioConstraintsRequest": {
+        "properties": {
+          "min_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Weight",
+            "default": 0.0
+          },
+          "max_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Weight",
+            "default": 1.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PortfolioConstraintsRequest",
+        "description": "Long-only portfolio allocation boundaries."
+      },
+      "PortfolioOptimizationResponse": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "expected_return": {
+            "type": "number",
+            "title": "Expected Return"
+          },
+          "variance": {
+            "type": "number",
+            "title": "Variance"
+          },
+          "volatility": {
+            "type": "number",
+            "title": "Volatility"
+          },
+          "sharpe_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe Ratio"
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "title": "Annual Risk Free Rate"
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Iterations"
+          },
+          "target_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Return"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "weights",
+          "expected_return",
+          "variance",
+          "volatility",
+          "sharpe_ratio",
+          "annual_risk_free_rate",
+          "iterations",
+          "target_return"
+        ],
+        "title": "PortfolioOptimizationResponse",
+        "description": "Numerical optimization result."
+      },
+      "PortfolioPerformanceResponse": {
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "observation_count": {
+            "type": "integer",
+            "title": "Observation Count"
+          },
+          "initial_capital": {
+            "type": "number",
+            "title": "Initial Capital"
+          },
+          "final_wealth": {
+            "type": "number",
+            "title": "Final Wealth"
+          },
+          "total_return": {
+            "type": "number",
+            "title": "Total Return"
+          },
+          "annualized_return": {
+            "type": "number",
+            "title": "Annualized Return"
+          },
+          "annualized_arithmetic_return": {
+            "type": "number",
+            "title": "Annualized Arithmetic Return"
+          },
+          "periodic_volatility": {
+            "type": "number",
+            "title": "Periodic Volatility"
+          },
+          "annualized_volatility": {
+            "type": "number",
+            "title": "Annualized Volatility"
+          },
+          "annualized_downside_deviation": {
+            "type": "number",
+            "title": "Annualized Downside Deviation"
+          },
+          "sharpe_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe Ratio"
+          },
+          "sortino_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sortino Ratio"
+          },
+          "max_drawdown": {
+            "type": "number",
+            "title": "Max Drawdown"
+          },
+          "current_drawdown": {
+            "type": "number",
+            "title": "Current Drawdown"
+          },
+          "max_drawdown_duration": {
+            "type": "integer",
+            "title": "Max Drawdown Duration"
+          },
+          "historical_var": {
+            "type": "number",
+            "title": "Historical Var"
+          },
+          "historical_expected_shortfall": {
+            "type": "number",
+            "title": "Historical Expected Shortfall"
+          },
+          "parametric_var": {
+            "type": "number",
+            "title": "Parametric Var"
+          },
+          "parametric_expected_shortfall": {
+            "type": "number",
+            "title": "Parametric Expected Shortfall"
+          },
+          "returns": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "Returns"
+          },
+          "cumulative_returns": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "Cumulative Returns"
+          },
+          "wealth": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "Wealth"
+          },
+          "drawdowns": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "Drawdowns"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy",
+          "observation_count",
+          "initial_capital",
+          "final_wealth",
+          "total_return",
+          "annualized_return",
+          "annualized_arithmetic_return",
+          "periodic_volatility",
+          "annualized_volatility",
+          "annualized_downside_deviation",
+          "sharpe_ratio",
+          "sortino_ratio",
+          "max_drawdown",
+          "current_drawdown",
+          "max_drawdown_duration",
+          "historical_var",
+          "historical_expected_shortfall",
+          "parametric_var",
+          "parametric_expected_shortfall",
+          "returns",
+          "cumulative_returns",
+          "wealth",
+          "drawdowns"
+        ],
+        "title": "PortfolioPerformanceResponse",
+        "description": "Historical portfolio performance and risk measurements."
+      },
+      "PortfolioRequest": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "equal_weight",
+              "custom_weight",
+              "minimum_variance",
+              "maximum_sharpe",
+              "target_return"
+            ],
+            "title": "Method",
+            "default": "equal_weight"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "constant_weight",
+              "buy_and_hold"
+            ],
+            "title": "Strategy",
+            "default": "constant_weight"
+          },
+          "initial_capital": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Capital",
+            "default": 10000.0
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Periods Per Year",
+            "default": 252
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": -1.0,
+            "title": "Annual Risk Free Rate",
+            "default": 0.0
+          },
+          "confidence_level": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Confidence Level",
+            "default": 0.95
+          },
+          "expected_return_method": {
+            "type": "string",
+            "enum": [
+              "historical_mean",
+              "exponential"
+            ],
+            "title": "Expected Return Method",
+            "default": "historical_mean"
+          },
+          "exponential_span": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 2.0,
+            "title": "Exponential Span",
+            "default": 60
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/PortfolioConstraintsRequest"
+          },
+          "custom_weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                "type": "object",
+                "maxProperties": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Weights"
+          },
+          "target_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Return"
+          },
+          "include_frontier": {
+            "type": "boolean",
+            "title": "Include Frontier",
+            "default": true
+          },
+          "frontier_points": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 2.0,
+            "title": "Frontier Points",
+            "default": 50
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end"
+        ],
+        "title": "PortfolioRequest",
+        "description": "Parameters for historical portfolio intelligence."
+      },
+      "PortfolioResponse": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "first_observation": {
+            "type": "string",
+            "format": "date",
+            "title": "First Observation"
+          },
+          "last_observation": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Observation"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "equal_weight",
+              "custom_weight",
+              "minimum_variance",
+              "maximum_sharpe",
+              "target_return"
+            ],
+            "title": "Method"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "price_field": {
+            "type": "string",
+            "title": "Price Field"
+          },
+          "initial_capital": {
+            "type": "number",
+            "title": "Initial Capital"
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "title": "Periods Per Year"
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "title": "Annual Risk Free Rate"
+          },
+          "confidence_level": {
+            "type": "number",
+            "title": "Confidence Level"
+          },
+          "expected_return_method": {
+            "type": "string",
+            "title": "Expected Return Method"
+          },
+          "exponential_span": {
+            "type": "integer",
+            "title": "Exponential Span"
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/PortfolioConstraintsRequest"
+          },
+          "asset_count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Asset Count"
+          },
+          "price_observations": {
+            "type": "integer",
+            "minimum": 3.0,
+            "title": "Price Observations"
+          },
+          "return_observations": {
+            "type": "integer",
+            "minimum": 2.0,
+            "title": "Return Observations"
+          },
+          "expected_portfolio_return": {
+            "type": "number",
+            "title": "Expected Portfolio Return"
+          },
+          "expected_portfolio_volatility": {
+            "type": "number",
+            "title": "Expected Portfolio Volatility"
+          },
+          "expected_sharpe_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Sharpe Ratio"
+          },
+          "minimum_feasible_return": {
+            "type": "number",
+            "title": "Minimum Feasible Return"
+          },
+          "maximum_feasible_return": {
+            "type": "number",
+            "title": "Maximum Feasible Return"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "capital_allocations": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Capital Allocations"
+          },
+          "expected_returns": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Expected Returns"
+          },
+          "asset_summary": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioAssetResponse"
+            },
+            "type": "array",
+            "title": "Asset Summary"
+          },
+          "prices": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "asset_returns": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "annualized_covariance": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "optimization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioOptimizationResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frontier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EfficientFrontierResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PortfolioPerformanceResponse"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/PortfolioRiskResponse"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "in_sample_optimization": {
+            "type": "boolean",
+            "title": "In Sample Optimization",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end",
+          "first_observation",
+          "last_observation",
+          "method",
+          "strategy",
+          "price_field",
+          "initial_capital",
+          "periods_per_year",
+          "annual_risk_free_rate",
+          "confidence_level",
+          "expected_return_method",
+          "exponential_span",
+          "constraints",
+          "asset_count",
+          "price_observations",
+          "return_observations",
+          "expected_portfolio_return",
+          "expected_portfolio_volatility",
+          "expected_sharpe_ratio",
+          "minimum_feasible_return",
+          "maximum_feasible_return",
+          "weights",
+          "capital_allocations",
+          "expected_returns",
+          "asset_summary",
+          "prices",
+          "asset_returns",
+          "annualized_covariance",
+          "optimization",
+          "frontier",
+          "performance",
+          "risk"
+        ],
+        "title": "PortfolioResponse",
+        "description": "Historical portfolio construction and optimization result."
+      },
+      "PortfolioRiskResponse": {
+        "properties": {
+          "portfolio_variance": {
+            "type": "number",
+            "title": "Portfolio Variance"
+          },
+          "portfolio_volatility": {
+            "type": "number",
+            "title": "Portfolio Volatility"
+          },
+          "weighted_asset_volatility": {
+            "type": "number",
+            "title": "Weighted Asset Volatility"
+          },
+          "diversification_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diversification Ratio"
+          },
+          "concentration_index": {
+            "type": "number",
+            "title": "Concentration Index"
+          },
+          "effective_asset_count": {
+            "type": "number",
+            "title": "Effective Asset Count"
+          },
+          "largest_weight": {
+            "type": "number",
+            "title": "Largest Weight"
+          },
+          "marginal_risk_contributions": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Marginal Risk Contributions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "portfolio_variance",
+          "portfolio_volatility",
+          "weighted_asset_volatility",
+          "diversification_ratio",
+          "concentration_index",
+          "effective_asset_count",
+          "largest_weight",
+          "marginal_risk_contributions"
+        ],
+        "title": "PortfolioRiskResponse",
+        "description": "Portfolio-level diversification and concentration measurements."
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "unavailable"
+            ],
+            "title": "Database"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "ReadinessResponse",
+        "description": "Application readiness response."
+      },
+      "ResearchRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "enum": [
+              5,
+              21,
+              63
+            ],
+            "title": "Forecast Horizon",
+            "default": 21
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          },
+          "retrain_interval": {
+            "type": "integer",
+            "maximum": 126.0,
+            "minimum": 21.0,
+            "title": "Retrain Interval",
+            "default": 21
+          },
+          "rolling_train_samples": {
+            "type": "integer",
+            "maximum": 1008.0,
+            "minimum": 126.0,
+            "title": "Rolling Train Samples",
+            "default": 504
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "start",
+          "end"
+        ],
+        "title": "ResearchRequest",
+        "description": "Bounded historical forecasting experiment."
+      },
+      "ResearchResponse": {
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/ResearchRequest"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ResearchSummary"
+          },
+          "validation_candidates": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Validation Candidates"
+          },
+          "test_metrics": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Test Metrics"
+          },
+          "test_actual": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "test_forecasts": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "test_training_history": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Test Training History"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "chronological_evaluation": {
+            "type": "boolean",
+            "title": "Chronological Evaluation",
+            "default": true
+          },
+          "selection_metric": {
+            "type": "string",
+            "title": "Selection Metric",
+            "default": "rmse"
+          },
+          "live_forecast": {
+            "type": "boolean",
+            "title": "Live Forecast",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "configuration",
+          "summary",
+          "validation_candidates",
+          "test_metrics",
+          "test_actual",
+          "test_forecasts",
+          "test_training_history"
+        ],
+        "title": "ResearchResponse",
+        "description": "Historical forecasting research results."
+      },
+      "ResearchSummary": {
+        "properties": {
+          "selected_model": {
+            "type": "string",
+            "enum": [
+              "historical_volatility",
+              "historical_mean",
+              "ewma",
+              "ridge",
+              "random_forest",
+              "gradient_boosting"
+            ],
+            "title": "Selected Model"
+          },
+          "selected_policy": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "expanding",
+              "rolling"
+            ],
+            "title": "Selected Policy"
+          },
+          "validation_rmse": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Validation Rmse"
+          },
+          "candidate_count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Candidate Count"
+          },
+          "baseline_model": {
+            "type": "string",
+            "enum": [
+              "historical_volatility",
+              "historical_mean",
+              "ewma",
+              "ridge",
+              "random_forest",
+              "gradient_boosting"
+            ],
+            "title": "Baseline Model"
+          },
+          "baseline_policy": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "expanding",
+              "rolling"
+            ],
+            "title": "Baseline Policy"
+          },
+          "test_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Test Start"
+          },
+          "test_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Test End"
+          },
+          "test_observations": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Test Observations"
+          },
+          "test_rmse": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Test Rmse"
+          },
+          "baseline_test_rmse": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Baseline Test Rmse"
+          },
+          "relative_test_improvement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Test Improvement"
+          },
+          "forecast_horizon": {
+            "type": "integer",
+            "title": "Forecast Horizon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "selected_model",
+          "selected_policy",
+          "validation_rmse",
+          "candidate_count",
+          "baseline_model",
+          "baseline_policy",
+          "test_start",
+          "test_end",
+          "test_observations",
+          "test_rmse",
+          "baseline_test_rmse",
+          "relative_test_improvement",
+          "forecast_horizon"
+        ],
+        "title": "ResearchSummary",
+        "description": "Validation selection and reserved-period results."
+      },
+      "SimulationAllocationRequest": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "minimum_variance",
+              "maximum_sharpe",
+              "target_return"
+            ],
+            "title": "Method"
+          },
+          "annual_risk_free_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": -1.0,
+            "title": "Annual Risk Free Rate",
+            "default": 0.0
+          },
+          "expected_return_method": {
+            "type": "string",
+            "enum": [
+              "historical_mean",
+              "exponential"
+            ],
+            "title": "Expected Return Method",
+            "default": "historical_mean"
+          },
+          "exponential_span": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 2.0,
+            "title": "Exponential Span",
+            "default": 60
+          },
+          "constraints": {
+            "$ref": "#/components/schemas/PortfolioConstraintsRequest"
+          },
+          "target_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Return"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "title": "SimulationAllocationRequest",
+        "description": "Optional optimization of historical portfolio allocations."
+      },
+      "SimulationRequest": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "gbm",
+              "historical_bootstrap"
+            ],
+            "title": "Method",
+            "default": "gbm"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "constant_weight",
+              "buy_and_hold"
+            ],
+            "title": "Strategy",
+            "default": "constant_weight"
+          },
+          "num_simulations": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Num Simulations",
+            "default": 5000
+          },
+          "horizon": {
+            "type": "integer",
+            "maximum": 2520.0,
+            "minimum": 1.0,
+            "title": "Horizon",
+            "default": 252
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Periods Per Year",
+            "default": 252
+          },
+          "initial_capital": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Capital",
+            "default": 100000.0
+          },
+          "confidence_level": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Confidence Level",
+            "default": 0.95
+          },
+          "target_return": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": -1.0,
+            "title": "Target Return",
+            "default": 0.0
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "default": 42
+          },
+          "batch_size": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Batch Size",
+            "default": 1000
+          },
+          "price_field": {
+            "type": "string",
+            "enum": [
+              "close",
+              "adjusted_close"
+            ],
+            "title": "Price Field",
+            "default": "adjusted_close"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "bull_market",
+              "bear_market",
+              "high_volatility",
+              "severe_stress"
+            ],
+            "title": "Scenario",
+            "default": "baseline"
+          },
+          "custom_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomScenarioRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                "type": "object",
+                "maxProperties": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights"
+          },
+          "allocation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SimulationAllocationRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "histogram_bins": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 5.0,
+            "title": "Histogram Bins",
+            "default": 40
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end"
+        ],
+        "title": "SimulationRequest",
+        "description": "Parameters for historical Monte Carlo calibration."
+      },
+      "SimulationResponse": {
+        "properties": {
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "historical_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical Start"
+          },
+          "historical_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Historical End"
+          },
+          "historical_price_observations": {
+            "type": "integer",
+            "title": "Historical Price Observations"
+          },
+          "historical_return_observations": {
+            "type": "integer",
+            "title": "Historical Return Observations"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "price_field": {
+            "type": "string",
+            "title": "Price Field"
+          },
+          "allocation_method": {
+            "type": "string",
+            "title": "Allocation Method"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "capital_allocations": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Capital Allocations"
+          },
+          "asset_count": {
+            "type": "integer",
+            "title": "Asset Count"
+          },
+          "simulation_count": {
+            "type": "integer",
+            "title": "Simulation Count"
+          },
+          "horizon": {
+            "type": "integer",
+            "title": "Horizon"
+          },
+          "horizon_years": {
+            "type": "number",
+            "title": "Horizon Years"
+          },
+          "periods_per_year": {
+            "type": "integer",
+            "title": "Periods Per Year"
+          },
+          "initial_capital": {
+            "type": "number",
+            "title": "Initial Capital"
+          },
+          "target_return": {
+            "type": "number",
+            "title": "Target Return"
+          },
+          "confidence_level": {
+            "type": "number",
+            "title": "Confidence Level"
+          },
+          "effective_seed": {
+            "type": "string",
+            "title": "Effective Seed"
+          },
+          "requested_seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Seed"
+          },
+          "effective_batch_size": {
+            "type": "integer",
+            "title": "Effective Batch Size"
+          },
+          "batch_count": {
+            "type": "integer",
+            "title": "Batch Count"
+          },
+          "wealth_memory_bytes": {
+            "type": "integer",
+            "title": "Wealth Memory Bytes"
+          },
+          "generated_asset_observations": {
+            "type": "integer",
+            "title": "Generated Asset Observations"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/SimulationScenarioResponse"
+          },
+          "statistics": {
+            "$ref": "#/components/schemas/SimulationStatisticsResponse"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/SimulationRiskResponse"
+          },
+          "wealth_percentiles": {
+            "$ref": "#/components/schemas/FinancialMatrix"
+          },
+          "mean_wealth_path": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Mean Wealth Path"
+          },
+          "terminal_wealth_histogram": {
+            "items": {
+              "$ref": "#/components/schemas/HistogramBin"
+            },
+            "type": "array",
+            "title": "Terminal Wealth Histogram"
+          },
+          "historical_research_only": {
+            "type": "boolean",
+            "title": "Historical Research Only",
+            "default": true
+          },
+          "hypothetical_simulation": {
+            "type": "boolean",
+            "title": "Hypothetical Simulation",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbols",
+          "start",
+          "end",
+          "historical_start",
+          "historical_end",
+          "historical_price_observations",
+          "historical_return_observations",
+          "method",
+          "strategy",
+          "price_field",
+          "allocation_method",
+          "weights",
+          "capital_allocations",
+          "asset_count",
+          "simulation_count",
+          "horizon",
+          "horizon_years",
+          "periods_per_year",
+          "initial_capital",
+          "target_return",
+          "confidence_level",
+          "effective_seed",
+          "requested_seed",
+          "effective_batch_size",
+          "batch_count",
+          "wealth_memory_bytes",
+          "generated_asset_observations",
+          "scenario",
+          "statistics",
+          "risk",
+          "wealth_percentiles",
+          "mean_wealth_path",
+          "terminal_wealth_histogram"
+        ],
+        "title": "SimulationResponse",
+        "description": "Complete chart-ready simulation response."
+      },
+      "SimulationRiskResponse": {
+        "properties": {
+          "confidence_level": {
+            "type": "number",
+            "title": "Confidence Level"
+          },
+          "tail_probability": {
+            "type": "number",
+            "title": "Tail Probability"
+          },
+          "effective_tail_observations": {
+            "type": "number",
+            "title": "Effective Tail Observations"
+          },
+          "value_at_risk": {
+            "type": "number",
+            "title": "Value At Risk"
+          },
+          "expected_shortfall": {
+            "type": "number",
+            "title": "Expected Shortfall"
+          },
+          "monetary_value_at_risk": {
+            "type": "number",
+            "title": "Monetary Value At Risk"
+          },
+          "monetary_expected_shortfall": {
+            "type": "number",
+            "title": "Monetary Expected Shortfall"
+          },
+          "mean_maximum_drawdown": {
+            "type": "number",
+            "title": "Mean Maximum Drawdown"
+          },
+          "median_maximum_drawdown": {
+            "type": "number",
+            "title": "Median Maximum Drawdown"
+          },
+          "worst_maximum_drawdown": {
+            "type": "number",
+            "title": "Worst Maximum Drawdown"
+          },
+          "drawdown_at_confidence": {
+            "type": "number",
+            "title": "Drawdown At Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "confidence_level",
+          "tail_probability",
+          "effective_tail_observations",
+          "value_at_risk",
+          "expected_shortfall",
+          "monetary_value_at_risk",
+          "monetary_expected_shortfall",
+          "mean_maximum_drawdown",
+          "median_maximum_drawdown",
+          "worst_maximum_drawdown",
+          "drawdown_at_confidence"
+        ],
+        "title": "SimulationRiskResponse",
+        "description": "Terminal risk and path-dependent drawdown statistics."
+      },
+      "SimulationScenarioResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "annual_log_drift_adjustment": {
+            "type": "number",
+            "title": "Annual Log Drift Adjustment"
+          },
+          "volatility_multiplier": {
+            "type": "number",
+            "title": "Volatility Multiplier"
+          },
+          "is_baseline": {
+            "type": "boolean",
+            "title": "Is Baseline"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "annual_log_drift_adjustment",
+          "volatility_multiplier",
+          "is_baseline"
+        ],
+        "title": "SimulationScenarioResponse",
+        "description": "Effective hypothetical simulation assumptions."
+      },
+      "SimulationStatisticsResponse": {
+        "properties": {
+          "mean_terminal_wealth": {
+            "type": "number",
+            "title": "Mean Terminal Wealth"
+          },
+          "median_terminal_wealth": {
+            "type": "number",
+            "title": "Median Terminal Wealth"
+          },
+          "minimum_terminal_wealth": {
+            "type": "number",
+            "title": "Minimum Terminal Wealth"
+          },
+          "maximum_terminal_wealth": {
+            "type": "number",
+            "title": "Maximum Terminal Wealth"
+          },
+          "mean_return": {
+            "type": "number",
+            "title": "Mean Return"
+          },
+          "median_return": {
+            "type": "number",
+            "title": "Median Return"
+          },
+          "terminal_wealth_std": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terminal Wealth Std"
+          },
+          "terminal_return_std": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terminal Return Std"
+          },
+          "wealth_standard_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wealth Standard Error"
+          },
+          "return_standard_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return Standard Error"
+          },
+          "probability_of_loss": {
+            "type": "number",
+            "title": "Probability Of Loss"
+          },
+          "probability_of_profit": {
+            "type": "number",
+            "title": "Probability Of Profit"
+          },
+          "probability_of_break_even": {
+            "type": "number",
+            "title": "Probability Of Break Even"
+          },
+          "probability_of_target": {
+            "type": "number",
+            "title": "Probability Of Target"
+          },
+          "loss_probability_standard_error": {
+            "type": "number",
+            "title": "Loss Probability Standard Error"
+          },
+          "target_probability_standard_error": {
+            "type": "number",
+            "title": "Target Probability Standard Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mean_terminal_wealth",
+          "median_terminal_wealth",
+          "minimum_terminal_wealth",
+          "maximum_terminal_wealth",
+          "mean_return",
+          "median_return",
+          "terminal_wealth_std",
+          "terminal_return_std",
+          "wealth_standard_error",
+          "return_standard_error",
+          "probability_of_loss",
+          "probability_of_profit",
+          "probability_of_break_even",
+          "probability_of_target",
+          "loss_probability_standard_error",
+          "target_probability_standard_error"
+        ],
+        "title": "SimulationStatisticsResponse",
+        "description": "Distributional measurements of simulated portfolio outcomes."
+      },
+      "TimeSeriesPoint": {
+        "properties": {
+          "index": {
+            "type": "string",
+            "title": "Index"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "value"
+        ],
+        "title": "TimeSeriesPoint",
+        "description": "Single observation in a historical financial series."
+      },
+      "TransactionResponse": {
+        "properties": {
+          "signal_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Signal Date"
+          },
+          "execution_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Execution Date"
+          },
+          "is_initial": {
+            "type": "boolean",
+            "title": "Is Initial"
+          },
+          "requested_method": {
+            "type": "string",
+            "title": "Requested Method"
+          },
+          "effective_method": {
+            "type": "string",
+            "title": "Effective Method"
+          },
+          "used_fallback": {
+            "type": "boolean",
+            "title": "Used Fallback"
+          },
+          "wealth_before": {
+            "type": "number",
+            "title": "Wealth Before"
+          },
+          "wealth_after": {
+            "type": "number",
+            "title": "Wealth After"
+          },
+          "purchases": {
+            "type": "number",
+            "title": "Purchases"
+          },
+          "sales": {
+            "type": "number",
+            "title": "Sales"
+          },
+          "traded_notional": {
+            "type": "number",
+            "title": "Traded Notional"
+          },
+          "transaction_cost": {
+            "type": "number",
+            "title": "Transaction Cost"
+          },
+          "gross_turnover": {
+            "type": "number",
+            "title": "Gross Turnover"
+          },
+          "target_one_way_turnover": {
+            "type": "number",
+            "title": "Target One Way Turnover"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "signal_date",
+          "execution_date",
+          "is_initial",
+          "requested_method",
+          "effective_method",
+          "used_fallback",
+          "wealth_before",
+          "wealth_after",
+          "purchases",
+          "sales",
+          "traded_notional",
+          "transaction_cost",
+          "gross_turnover",
+          "target_one_way_turnover"
+        ],
+        "title": "TransactionResponse",
+        "description": "Executed historical transaction."
+      },
+      "WalkForwardFoldResponse": {
+        "properties": {
+          "fold_number": {
+            "type": "integer",
+            "title": "Fold Number"
+          },
+          "training_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Training Start"
+          },
+          "training_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Training End"
+          },
+          "training_return_count": {
+            "type": "integer",
+            "title": "Training Return Count"
+          },
+          "signal_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Signal Date"
+          },
+          "execution_date": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Execution Date"
+          },
+          "evaluation_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluation Start"
+          },
+          "evaluation_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluation End"
+          },
+          "return_count": {
+            "type": "integer",
+            "title": "Return Count"
+          },
+          "requested_method": {
+            "type": "string",
+            "title": "Requested Method"
+          },
+          "effective_method": {
+            "type": "string",
+            "title": "Effective Method"
+          },
+          "used_fallback": {
+            "type": "boolean",
+            "title": "Used Fallback"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "wealth_before_entry": {
+            "type": "number",
+            "title": "Wealth Before Entry"
+          },
+          "wealth_after_entry": {
+            "type": "number",
+            "title": "Wealth After Entry"
+          },
+          "ending_wealth": {
+            "type": "number",
+            "title": "Ending Wealth"
+          },
+          "market_return": {
+            "type": "number",
+            "title": "Market Return"
+          },
+          "net_return": {
+            "type": "number",
+            "title": "Net Return"
+          },
+          "transaction_cost": {
+            "type": "number",
+            "title": "Transaction Cost"
+          },
+          "gross_turnover": {
+            "type": "number",
+            "title": "Gross Turnover"
+          },
+          "profitable": {
+            "type": "boolean",
+            "title": "Profitable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fold_number",
+          "training_start",
+          "training_end",
+          "training_return_count",
+          "signal_date",
+          "execution_date",
+          "evaluation_start",
+          "evaluation_end",
+          "return_count",
+          "requested_method",
+          "effective_method",
+          "used_fallback",
+          "fallback_reason",
+          "wealth_before_entry",
+          "wealth_after_entry",
+          "ending_wealth",
+          "market_return",
+          "net_return",
+          "transaction_cost",
+          "gross_turnover",
+          "profitable"
+        ],
+        "title": "WalkForwardFoldResponse",
+        "description": "Out-of-sample performance of one historical allocation."
+      },
+      "WalkForwardResponse": {
+        "properties": {
+          "fold_count": {
+            "type": "integer",
+            "title": "Fold Count"
+          },
+          "profitable_fold_count": {
+            "type": "integer",
+            "title": "Profitable Fold Count"
+          },
+          "profitable_fold_frequency": {
+            "type": "number",
+            "title": "Profitable Fold Frequency"
+          },
+          "fallback_fold_count": {
+            "type": "integer",
+            "title": "Fallback Fold Count"
+          },
+          "initial_capital": {
+            "type": "number",
+            "title": "Initial Capital"
+          },
+          "final_wealth": {
+            "type": "number",
+            "title": "Final Wealth"
+          },
+          "compounded_net_return": {
+            "type": "number",
+            "title": "Compounded Net Return"
+          },
+          "total_transaction_cost": {
+            "type": "number",
+            "title": "Total Transaction Cost"
+          },
+          "evaluation_return_count": {
+            "type": "integer",
+            "title": "Evaluation Return Count"
+          },
+          "best_fold_number": {
+            "type": "integer",
+            "title": "Best Fold Number"
+          },
+          "worst_fold_number": {
+            "type": "integer",
+            "title": "Worst Fold Number"
+          },
+          "folds": {
+            "items": {
+              "$ref": "#/components/schemas/WalkForwardFoldResponse"
+            },
+            "type": "array",
+            "title": "Folds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fold_count",
+          "profitable_fold_count",
+          "profitable_fold_frequency",
+          "fallback_fold_count",
+          "initial_capital",
+          "final_wealth",
+          "compounded_net_return",
+          "total_transaction_cost",
+          "evaluation_return_count",
+          "best_fold_number",
+          "worst_fold_number",
+          "folds"
+        ],
+        "title": "WalkForwardResponse",
+        "description": "Chronological strategy evaluation diagnostics."
+      }
+    }
+  }
+}

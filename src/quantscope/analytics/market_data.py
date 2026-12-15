@@ -10,8 +10,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from quantscope.analytics.exceptions import (
-    AnalyticsError,
     AnalyticsValidationError,
+    MarketDataDatabaseError,
     MarketDataNotFoundError,
 )
 from quantscope.database.models import Asset, DailyPrice
@@ -104,7 +104,7 @@ def query_historical_data(
     try:
         records = session.execute(statement).mappings().all()
     except SQLAlchemyError:
-        raise AnalyticsError("Unable to retrieve historical market data.") from None
+        raise MarketDataDatabaseError("Unable to retrieve historical market data.") from None
 
     if not records:
         raise MarketDataNotFoundError(
