@@ -1,0 +1,20 @@
+@theme {
+    --color-qs-background: #090e17;
+    --color-qs-surface: #121b29;
+    --color-qs-raised: #192536;
+    --color-qs-border: #293649;
+
+    --color-qs-text: #f1f5f9;
+    --color-qs-muted: #a0aec0;
+
+    --color-qs-accent: #38e0b4;
+    --color-qs-info: #598bfa;
+    --color-qs-negative: #f16b7b;
+    --color-qs-warning: #f2c46d;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --radius-qs-sm: 6px;
+    --radius-qs-md: 8px;
+    --radius-qs-lg: 12px;
+}
