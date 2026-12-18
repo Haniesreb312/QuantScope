@@ -131,3 +131,45 @@ jobs:
           --cov=quantscope
           --cov-report=term-missing
           --cov-fail-under=90
+
+  frontend:
+    name: Frontend Quality, Tests and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            frontend/tools/api-generator/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install isolated API generator
+        run: npm --prefix tools/api-generator ci
+
+      - name: Check generated API types against the OpenAPI contract
+        run: |
+          git ls-files --error-unmatch src/api/generated.ts
+          npm run generate:api
+          git diff --exit-code -- src/api/generated.ts
+
+      - name: Run Oxlint
+        run: npm run lint
+
+      - name: Run Vitest
+        run: npm run test:ci
+
+      - name: Type-check and build production frontend
+        run: npm run build
