@@ -24,5 +24,6 @@ COPY scripts/seed_demo.py scripts/
 COPY deploy/ deploy/
 COPY --from=dashboard /ui/dist frontend/dist/
 USER demo
+RUN sh deploy/start.sh prepare
 EXPOSE 10000
 CMD ["sh", "deploy/start.sh"]
