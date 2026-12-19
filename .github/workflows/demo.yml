@@ -20,7 +20,7 @@ jobs:
           docker run -d --name demo --memory=512m --memory-swap=512m -p 127.0.0.1:10000:10000 quantscope-demo
           trap 'docker logs demo; docker rm -f demo' EXIT
           base=http://127.0.0.1:10000
-          curl -fsS --retry 30 --retry-delay 3 --retry-connrefused "$base/ready"
+          curl -fsS --retry 30 --retry-delay 3 --retry-all-errors --max-time 5 --retry-max-time 100 "$base/ready"
           for route in / /market /portfolio /simulation /backtesting /ml; do
             curl -fsS "$base$route" | grep 'id="root"'
           done

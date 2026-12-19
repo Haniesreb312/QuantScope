@@ -1,5 +1,7 @@
 # QuantScope
 
+[Open the interactive demo](https://quantscope-demo.onrender.com) · The free service may take a minute to wake up.
+
 [![QuantScope CI](https://github.com/Haniesreb312/QuantScope/actions/workflows/ci.yml/badge.svg)](https://github.com/Haniesreb312/QuantScope/actions/workflows/ci.yml)
 
 QuantScope is a financial research dashboard for comparing assets, testing portfolio rules and evaluating volatility forecasts. A React and TypeScript client calls a Python FastAPI service backed by PostgreSQL.
