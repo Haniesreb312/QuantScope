@@ -1,0 +1,29 @@
+name: QuantScope demo
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build demo
+        run: docker build -t quantscope-demo .
+      - name: Start isolated demo and check browser routes and API
+        run: |
+          docker run -d --name demo --memory=512m --memory-swap=512m -p 127.0.0.1:10000:10000 quantscope-demo
+          trap 'docker logs demo; docker rm -f demo' EXIT
+          base=http://127.0.0.1:10000
+          curl -fsS --retry 30 --retry-delay 3 --retry-connrefused "$base/ready"
+          for route in / /market /portfolio /simulation /backtesting /ml; do
+            curl -fsS "$base$route" | grep 'id="root"'
+          done
+          curl -fsS "$base/api/v1/assets" | jq -e '.count == 15 and all(.assets[]; .observation_count > 0)'
+          curl -fsS "$base/api/v1/analytics" -H 'Content-Type: application/json' \
+            -d '{"symbols":["SPY","GLD"],"start":"2020-01-02","end":"2025-01-01"}' -o /dev/null
