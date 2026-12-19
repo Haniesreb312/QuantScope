@@ -8,6 +8,10 @@ function NavigationLinks() {
                 <NavLink
                     key={item.path}
                     to={item.path}
+                    onClick={(event) => {
+                        const menu = event.currentTarget.closest('details')
+                        if (menu) menu.open = false
+                    }}
                     end={item.path === '/'}
                     className={({ isActive }) =>
                         [
@@ -97,6 +101,11 @@ export default function AppLayout() {
                 className="min-w-0 px-4 py-6 sm:px-6 lg:ml-[228px] lg:p-7"
             >
                 <div className="mx-auto max-w-[1800px]">
+                    {import.meta.env.VITE_DEMO === 'true' && (
+                        <p className="mb-5 rounded-qs-md border border-qs-warning/40 bg-qs-warning/5 px-4 py-3 text-sm text-qs-warning">
+                            Demo · Synthetic prices for real ticker symbols. Results do not reflect actual market performance.
+                        </p>
+                    )}
                     <Outlet />
 
                     <footer className="mt-8 border-t border-qs-border pt-4 text-xs text-qs-muted">

@@ -1,3 +1,4 @@
+import PricePreview from '../components/charts/PricePreview'
 import { Link } from 'react-router-dom'
 
 import { navigation } from '../app/navigation'
@@ -17,6 +18,9 @@ export default function OverviewPage() {
     const assetsQuery = useAssets()
 
     const assets = assetsQuery.data?.assets ?? []
+
+    const preview = assets.find(asset => asset.symbol === 'SPY' && asset.last_date)
+        ?? assets.find(asset => asset.last_date)
 
     const totalObservations = assetsQuery.data
         ? assets.reduce(
@@ -95,25 +99,19 @@ export default function OverviewPage() {
 
             <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
                 <Panel
-                    title="Historical performance"
-                    description="Compare normalized historical asset prices."
+                    title="Price history"
+                    description="Up to one year ending on the last available date."
                 >
-                    <div className="flex min-h-[260px] flex-col items-center justify-center rounded-qs-md bg-qs-background p-6 text-center">
-                        <p className="text-sm font-medium">
-                            No analysis loaded
-                        </p>
-
-                        <p className="mt-2 text-xs text-qs-muted">
-                            Open the market explorer to begin your research.
-                        </p>
-
-                        <Link
-                            to="/market"
-                            className="mt-5 rounded-qs-sm bg-qs-accent px-4 py-2 text-sm font-medium text-qs-background"
-                        >
-                            Explore markets
-                        </Link>
-                    </div>
+                    {preview?.last_date ? (
+                        <PricePreview symbol={preview.symbol} lastDate={preview.last_date} />
+                    ) : assetsQuery.isPending ? (
+                        <LoadingState />
+                    ) : (
+                        <p>No price history available.</p>
+                    )}
+                    <Link to="/market" className="mt-4 inline-block text-sm text-qs-accent">
+                        Compare assets →
+                    </Link>
                 </Panel>
 
                 <Panel

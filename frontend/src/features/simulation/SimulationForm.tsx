@@ -282,7 +282,7 @@ export default function SimulationForm({
                                 value={paths}
                                 onChange={setPaths}
                                 min={1}
-                                max={10000}
+                                max={import.meta.env.VITE_DEMO === 'true' ? 1000 : 10000}
                                 step={1}
                             />
 

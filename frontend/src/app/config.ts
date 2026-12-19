@@ -1,6 +1,6 @@
 const rawApiBaseUrl =
     import.meta.env.VITE_API_BASE_URL?.trim() ||
-    'http://127.0.0.1:8000'
+    (import.meta.env.PROD ? window.location.origin : 'http://127.0.0.1:8000')
 
 const rawTimeout = Number(
     import.meta.env.VITE_API_TIMEOUT_MS || 120_000,

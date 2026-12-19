@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import LoadingState from './components/feedback/LoadingState'
 import {
   BrowserRouter,
   Navigate,
@@ -12,11 +14,11 @@ import {
 
 import AppLayout from './layouts/AppLayout'
 import OverviewPage from './pages/OverviewPage'
-import MarketExplorerPage from './pages/MarketExplorerPage'
-import PortfolioOptimizerPage from './pages/PortfolioOptimizerPage'
-import MonteCarloPage from './pages/MonteCarloPage'
-import BacktestingPage from './pages/BacktestingPage'
-import MLLaboratoryPage from './pages/MLLaboratoryPage'
+const MarketExplorerPage = lazy(() => import('./pages/MarketExplorerPage'))
+const PortfolioOptimizerPage = lazy(() => import('./pages/PortfolioOptimizerPage'))
+const MonteCarloPage = lazy(() => import('./pages/MonteCarloPage'))
+const BacktestingPage = lazy(() => import('./pages/BacktestingPage'))
+const MLLaboratoryPage = lazy(() => import('./pages/MLLaboratoryPage'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,44 +38,46 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route
-              index
-              element={<OverviewPage />}
-            />
+        <Suspense fallback={<LoadingState message="Loading workspace..." />}>
+          <Routes>
+            <Route element={<AppLayout />}>
+              <Route
+                index
+                element={<OverviewPage />}
+              />
 
-            <Route
-              path="/market"
-              element={<MarketExplorerPage />}
-            />
+              <Route
+                path="/market"
+                element={<MarketExplorerPage />}
+              />
 
-            <Route
-              path="/portfolio"
-              element={<PortfolioOptimizerPage />}
-            />
+              <Route
+                path="/portfolio"
+                element={<PortfolioOptimizerPage />}
+              />
 
-            <Route
-              path="/simulation"
-              element={<MonteCarloPage />}
-            />
+              <Route
+                path="/simulation"
+                element={<MonteCarloPage />}
+              />
 
-            <Route
-              path="/backtesting"
-              element={<BacktestingPage />}
-            />
+              <Route
+                path="/backtesting"
+                element={<BacktestingPage />}
+              />
 
-            <Route
-              path="/ml"
-              element={<MLLaboratoryPage />}
-            />
+              <Route
+                path="/ml"
+                element={<MLLaboratoryPage />}
+              />
 
-            <Route
-              path="*"
-              element={<Navigate to="/" replace />}
-            />
-          </Route>
-        </Routes>
+              <Route
+                path="*"
+                element={<Navigate to="/" replace />}
+              />
+            </Route>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </QueryClientProvider>
   )

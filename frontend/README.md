@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# QuantScope frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Run these commands from this directory using Node.js 24.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Development requests default to http://127.0.0.1:8000. Production builds default to the browser's origin. Set VITE_API_BASE_URL at build time for a separate API origin. Values exposed through Vite must be public. The demo image sets VITE_DEMO=true to label synthetic data and limit the simulation form to 1,000 paths.
+
+## Verify the client
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+The build runs TypeScript checks first. Component tests use jsdom and mock network calls. Vitest runs one file at a time to reduce peak memory.
+
+## Update the API contract
+
+The generator has its own lockfile and TypeScript version. Update the [OpenAPI document](../docs/openapi.json) from the backend before regenerating.
+
+```sh
+npm --prefix tools/api-generator ci
+npm run generate:api
+git diff -- src/api/generated.ts
+```

@@ -1,0 +1,2 @@
+deploy/*.sh text eol=lf
+frontend/src/api/generated.ts text eol=lf
